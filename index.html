@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="HK Profits Tax vs PA — compare Hong Kong unincorporated two-tier Profits Tax (7.5%/15%) against Personal Assessment (PA) offline for 2025/26.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="HK Profits Tax vs PA">
+  <meta property="og:description" content="Compare Hong Kong sole-proprietor two-tier Profits Tax (7.5% / 15%) against Personal Assessment (PA) and find your crossover point offline.">
+  <title>HK Profits Tax vs PA</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <strong id="appTitle">HK Profits Tax vs PA</strong>
+          <span class="region-badge" data-text="regionBadge">HK Only</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <section class="card hero-card" aria-live="polite">
+      <div class="hero-head">
+        <span class="label" data-text="heroLabel">Recommended tax election</span>
+        <span id="recPill" class="status-pill" data-winner="separate">Do NOT elect PA</span>
+      </div>
+      <div class="hero-metric">
+        <output id="savingsValue" dir="ltr">HK$0</output>
+        <span id="savingsSub" class="sub-metric"></span>
+      </div>
+
+      <div class="compare-grid">
+        <div id="cardSeparate" class="cmp-card" data-winner="false">
+          <div class="cmp-head">
+            <span data-text="sepTitle">Two-Tier Profits Tax</span>
+            <span class="cmp-badge" data-text="bestBadge">Lowest</span>
+          </div>
+          <strong id="sepTax" class="cmp-val num" dir="ltr">HK$0</strong>
+          <small id="sepDetail" class="muted num"></small>
+        </div>
+        <div id="cardPa" class="cmp-card" data-winner="false">
+          <div class="cmp-head">
+            <span data-text="paTitle">Personal Assessment (PA)</span>
+            <span class="cmp-badge" data-text="bestBadge">Lowest</span>
+          </div>
+          <strong id="paTax" class="cmp-val num" dir="ltr">HK$0</strong>
+          <small id="paDetail" class="muted num"></small>
+        </div>
+      </div>
+
+      <div class="hero-foot">
+        <span class="muted" data-text="crossoverLabel">PA crossover point</span>
+        <strong id="crossoverValue" class="num" dir="ltr">—</strong>
+      </div>
+
+      <div class="action-row">
+        <button id="shareResult" type="button" class="btn-primary">
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5 15.4 17.5M15.4 6.5 8.6 10.5"/></svg>
+          <span data-text="shareResult">Share result</span>
+        </button>
+        <button id="copySummary" type="button" class="btn-secondary">
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span data-text="copySummary">Copy</span>
+        </button>
+        <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Reset</button>
+      </div>
+    </section>
+
+    <section class="card controls-card">
+      <div class="field">
+        <div class="field-head">
+          <label for="profit" class="label" data-text="profitLabel">Net business profit (HK$/yr)</label>
+          <small id="profitMpfNote" class="muted num"></small>
+        </div>
+        <div class="stepper">
+          <button id="profitDown" type="button" aria-label="-20,000">−20k</button>
+          <input id="profit" type="number" inputmode="numeric" min="0" max="20000000" step="5000" value="480000">
+          <button id="profitUp" type="button" aria-label="+20,000">+20k</button>
+        </div>
+        <input id="profitRange" type="range" min="0" max="2500000" step="10000" value="480000" aria-label="Business profit slider">
+      </div>
+
+      <div class="num-grid">
+        <div class="field">
+          <label for="salary" class="label" data-text="salaryLabel">Other salary income (HK$/yr)</label>
+          <div class="stepper">
+            <button id="salaryDown" type="button" aria-label="-20,000">−20k</button>
+            <input id="salary" type="number" inputmode="numeric" min="0" max="20000000" step="5000" value="0">
+            <button id="salaryUp" type="button" aria-label="+20,000">+20k</button>
+          </div>
+          <div class="pill-row" role="group" aria-label="Salary presets">
+            <button type="button" class="pill-sm" data-salary="0">$0</button>
+            <button type="button" class="pill-sm" data-salary="180000">180k</button>
+            <button type="button" class="pill-sm" data-salary="360000">360k</button>
+            <button type="button" class="pill-sm" data-salary="600000">600k</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="extraAllowance" class="label" data-text="extraLabel">Extra allowances / deductions (HK$)</label>
+          <div class="stepper">
+            <button id="extraDown" type="button" aria-label="-10,000">−10k</button>
+            <input id="extraAllowance" type="number" inputmode="numeric" min="0" max="2000000" step="5000" value="0">
+            <button id="extraUp" type="button" aria-label="+10,000">+10k</button>
+          </div>
+          <small class="muted" data-text="extraHint">e.g. Dependent parent $50k–$100k, VHIS, home loan</small>
+        </div>
+      </div>
+
+      <div class="num-grid">
+        <div class="field">
+          <span class="label" data-text="statusLabel">Filing status</span>
+          <div class="mode-row" role="group">
+            <button type="button" class="mode-btn" data-status="single" data-text="statusSingle">Single ($132k)</button>
+            <button type="button" class="mode-btn" data-status="married" data-text="statusMarried">Married ($264k)</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label" data-text="childrenLabel">Children ($120k each)</span>
+          <div class="pill-row" role="group">
+            <button type="button" class="pill-sm" data-children="0">0</button>
+            <button type="button" class="pill-sm" data-children="1">1</button>
+            <button type="button" class="pill-sm" data-children="2">2</button>
+            <button type="button" class="pill-sm" data-children="3">3</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="label" data-text="mpfLabel">Mandatory MPF (5%, max HK$18,000)</span>
+        <div class="mode-row" role="group">
+          <button type="button" class="mode-btn" data-mpf="auto" data-text="mpfAuto">Auto deduct 5% MPF</button>
+          <button type="button" class="mode-btn" data-mpf="none" data-text="mpfNone">Exempt / Already deducted</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card chart-card">
+      <div class="chart-head">
+        <h2 class="chart-title" data-text="chartTitle">Tax Curve by Profit (2025/26)</h2>
+        <div class="legend" dir="ltr">
+          <span class="leg-item"><i class="swatch swatch-sep"></i><span data-text="legendSep">Profits Tax</span></span>
+          <span class="leg-item"><i class="swatch swatch-pa"></i><span data-text="legendPa">PA</span></span>
+        </div>
+      </div>
+
+      <div class="svg-wrap">
+        <svg id="taxSvg" viewBox="0 0 640 246" role="img" aria-label="Profits Tax vs Personal Assessment curve"></svg>
+      </div>
+
+      <div class="inspect-bar">
+        <label for="inspectProfit" class="label" data-text="inspectLabel">Inspect profit level</label>
+        <strong id="inspectVal" class="num" dir="ltr">HK$480,000</strong>
+      </div>
+      <input id="inspectProfit" type="range" min="0" max="2500000" step="10000" value="480000">
+
+      <div class="breakdown-grid">
+        <div class="bd-cell">
+          <span data-text="bdProfitLabel">Assessable profit</span>
+          <strong id="bdProfit" class="num" dir="ltr">HK$0</strong>
+        </div>
+        <div class="bd-cell">
+          <span data-text="bdSepLabel">Separate tax</span>
+          <strong id="bdSep" class="num" dir="ltr">HK$0</strong>
+        </div>
+        <div class="bd-cell">
+          <span data-text="bdPaLabel">PA tax</span>
+          <strong id="bdPa" class="num" dir="ltr">HK$0</strong>
+        </div>
+        <div class="bd-cell">
+          <span data-text="bdDiffLabel">Tax saved</span>
+          <strong id="bdDiff" class="num accent-text" dir="ltr">HK$0</strong>
+        </div>
+      </div>
+
+      <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+    </section>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help &amp; Rules</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+
+    <section class="help-section">
+      <h3 data-text="tierHeading">Profits Tax Tier Eligibility</h3>
+      <div class="rule-list" role="group">
+        <button type="button" class="rule-btn" data-tier="twoTier" data-text="tierTwo">Two-Tier (7.5% first $2M / 15% excess)</button>
+        <button type="button" class="rule-btn" data-tier="connected15" data-text="tierFlat">Connected Entity (Flat 15%)</button>
+      </div>
+
+      <h3 data-text="waiverHeading">One-off Tax Reduction</h3>
+      <div class="rule-list" role="group">
+        <button type="button" class="rule-btn" data-waiver="3000" data-text="waiver2526">2025/26 Budget (100%, cap HK$3,000)</button>
+        <button type="button" class="rule-btn" data-waiver="1500" data-text="waiver2425">2024/25 Baseline (cap HK$1,500)</button>
+        <button type="button" class="rule-btn" data-waiver="0" data-text="waiverNone">No reduction (HK$0)</button>
+      </div>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="regionHeading">Applicable Region &amp; Official Constants</h3>
+      <p data-text="regionNotice"></p>
+    </section>
+
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="hk-freelance-tax.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=hk-freelance-tax&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undo">Undo</button>
+  </div>
+</body>
+</html>
