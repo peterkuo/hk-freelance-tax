@@ -50,3 +50,11 @@ node C:\projects\webApp\webapp-kit\tools\stability-smoke.mjs hk-freelance-tax
 ## 已知限制與下一步
 - 本試算聚焦單人自僱業務利得稅與受僱薪金組合；物業稅、虧損結轉（Loss carried forward）或已婚合併個人入息課稅（配偶亦有入息）未納入進階表單以保持主頁極簡。
 - 轉正（移除 `Beta` 標記）前須補齊全 18 語系 UI 翻譯與 5 角色黑盒假人驗貨（Persona QA）。
+
+## GitHub 發布紀錄（GH 發布員）
+- **發布時間**：2026-12-26T20:21:22.894Z
+- **GitHub 儲存庫**：https://github.com/peterkuo/hk-freelance-tax（Public，分支 `main`）
+- **Pages 來源**：`main` 根目錄（`/`）
+- **正式網址**：https://peterkuo.github.io/hk-freelance-tax/
+- **發布版號**：v001
+- **公關佇列**：已透過 `publish-app.mjs hk-freelance-tax --sync --queue` 投遞至 `webApps` 待合批收錄。
