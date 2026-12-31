@@ -1,0 +1,76 @@
+{
+  "slug": "hk-freelance-tax",
+  "region": "HK",
+  "modelFamily": "A+D+E",
+  "defaultLang": "zh-HK",
+  "themeColor": "#0f766e",
+  "bgColor": "#f7f7f4",
+  "displayNameEn": "HK Profits Tax vs PA",
+  "displayNameZh": "香港自僱利得稅 vs 個人入息課稅",
+  "shortName": "HK Profits Tax vs PA",
+  "descriptionEn": "Compare 2026/27 Hong Kong unincorporated Two-Tiered Profits Tax (7.5% first HK$2M / 15% excess) against Personal Assessment (Basic HK$145k, Married HK$290k, Child HK$140k, SEP MPF 5% cap HK$18k) 100% offline.",
+  "langs": ["zh-HK", "zh-TW", "en"],
+  "presets": {
+    "solo500k": {
+      "businessProfitHkd": "500000",
+      "otherSalaryHkd": "0",
+      "extraAllowanceHkd": "0",
+      "filingStatus": "single",
+      "childrenCount": "0",
+      "mpfMode": "auto",
+      "profitsTierMode": "two_tier"
+    },
+    "family500k": {
+      "businessProfitHkd": "500000",
+      "otherSalaryHkd": "0",
+      "extraAllowanceHkd": "0",
+      "filingStatus": "married",
+      "childrenCount": "2",
+      "mpfMode": "auto",
+      "profitsTierMode": "two_tier"
+    },
+    "high2m5": {
+      "businessProfitHkd": "2500000",
+      "otherSalaryHkd": "0",
+      "extraAllowanceHkd": "0",
+      "filingStatus": "single",
+      "childrenCount": "0",
+      "mpfMode": "auto",
+      "profitsTierMode": "two_tier"
+    },
+    "connected1m": {
+      "businessProfitHkd": "1000000",
+      "otherSalaryHkd": "0",
+      "extraAllowanceHkd": "0",
+      "filingStatus": "single",
+      "childrenCount": "0",
+      "mpfMode": "exempt",
+      "profitsTierMode": "connected_flat15"
+    }
+  },
+  "directoryNames": {
+    "en": "HK Profits Tax vs PA",
+    "zh-TW": "香港自僱利得稅 vs 個人入息課稅",
+    "zh-CN": "香港自雇利得税 vs 个人入息课税",
+    "ja": "香港フリーランス事業税 vs 個人課税",
+    "ko": "홍콩 프리랜서 사업세 vs 개인과세",
+    "es": "Impuestos autónomo HK (Beneficios vs PA)",
+    "pt": "Imposto autônomo HK (Lucros vs PA)",
+    "fr": "Impôt indépendant HK (Bénéfices vs PA)",
+    "de": "HK Freelancer-Steuer (Gewinn vs. PA)",
+    "it": "Tasse freelance HK (Profitti vs PA)",
+    "ru": "Налог самозанятых Гонконга (Прибыль vs PA)",
+    "tr": "HK Serbest Meslek Vergisi (Kâr vs PA)",
+    "ar": "ضريبة المستقلين هونغ كونغ (الأرباح مقابل PA)",
+    "hi": "हांगकांग फ्रीलांस टैक्स (लाभ बनाम PA)",
+    "bn": "হংকং ফ্রিল্যান্স কর (মুনাফা বনাম PA)",
+    "id": "Pajak Freelance HK (Laba vs PA)",
+    "vi": "Thuế tự doanh HK (Lợi nhuận vs PA)",
+    "th": "ภาษีฟรีแลนซ์ฮ่องกง (กำไร vs PA)"
+  },
+  "lawScopeZh": "香港稅務局（IRD）2026/27 課稅年度非法團業務兩級制利得稅（首 HK$200 萬 7.5%、其後 15%）對照個人入息課稅（基本免稅額 HK$145,000、已婚 HK$290,000、子女 HK$140,000、自僱強積金 5% 上限 HK$18,000）之桌機雙欄、手機觸控與 A4 列印",
+  "taskSummaryZh": "香港 2026/27 自僱利得稅兩級制（7.5%/15%）vs 個人入息課稅（PA）即時試算、情境預設、CSV 匯出與 A4 列印",
+  "phoneMinimumZh": "觸控目標 ≥ 44px，首屏即見 3 項核心 KPI 指標（建議最低稅額、利得稅分開評稅、個人入息課稅）與完整明細",
+  "phoneReasonZh": "行動裝置快速比較 2026/27 香港兩級制利得稅與個人入息課稅應繳稅款及節省差額",
+  "desktopReasonZh": "桌面瀏覽器核對 2026/27 IRD 官方免稅額、兩級制利得稅與個人入息課稅明細並 A4 列印存檔"
+}

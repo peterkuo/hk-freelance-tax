@@ -1,0 +1,299 @@
+{
+  "amount": {
+    "digits": 0,
+    "decimal": ".",
+    "group": ",",
+    "allowGrouping": false,
+    "allowSpaceGrouping": false,
+    "signed": false,
+    "empty": null,
+    "zero": 0,
+    "grouped": [
+      "500,000",
+      null
+    ],
+    "min": "0",
+    "max": "20000000",
+    "extra": [
+      [
+        "0",
+        0
+      ],
+      [
+        "85200",
+        85200
+      ],
+      [
+        "500000",
+        500000
+      ],
+      [
+        "2000000",
+        2000000
+      ],
+      [
+        "-1",
+        null
+      ],
+      [
+        "500000.5",
+        null
+      ]
+    ],
+    "basis": "HK-PROFITS-HKD: Strict integer HKD parser (0..20000000, ungrouped, unsigned, 0 decimal places)"
+  },
+  "fields": {
+    "businessProfitField": {
+      "field": "businessProfitHkd",
+      "outputId": "profitsTaxFinalHkd",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "500000",
+        36150
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1",
+          null
+        ],
+        [
+          "20000001",
+          null
+        ],
+        [
+          "500,000",
+          null
+        ],
+        [
+          "500000.5",
+          null
+        ]
+      ],
+      "basis": "Annual net business profit in HKD (0..20000000, ungrouped integer)"
+    },
+    "otherSalaryField": {
+      "field": "otherSalaryHkd",
+      "outputId": "salariesTaxFinalHkd",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "400000",
+        22290
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-100",
+          null
+        ],
+        [
+          "20000001",
+          null
+        ],
+        [
+          "400,000",
+          null
+        ],
+        [
+          "400000.25",
+          null
+        ]
+      ],
+      "basis": "Other annual salary income in HKD (0..20000000, ungrouped integer)"
+    },
+    "extraAllowanceField": {
+      "field": "extraAllowanceHkd",
+      "outputId": "totalAllowancesHkd",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "55000",
+        200000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1",
+          null
+        ],
+        [
+          "2000001",
+          null
+        ],
+        [
+          "55,000",
+          null
+        ],
+        [
+          "55000.5",
+          null
+        ]
+      ],
+      "basis": "Extra allowances/deductions in HKD (0..2000000, ungrouped integer)"
+    },
+    "filingStatusField": {
+      "field": "filingStatus",
+      "outputId": "totalAllowancesHkd",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "married",
+        290000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "joint",
+          null
+        ],
+        [
+          "singleParent",
+          null
+        ]
+      ],
+      "basis": "Filing status enum (single / married)"
+    },
+    "childrenCountField": {
+      "field": "childrenCount",
+      "outputId": "totalAllowancesHkd",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "2",
+        425000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1",
+          null
+        ],
+        [
+          "10",
+          null
+        ],
+        [
+          "1.5",
+          null
+        ]
+      ],
+      "basis": "Qualifying children integer (0..9)"
+    },
+    "mpfModeField": {
+      "field": "mpfMode",
+      "outputId": "sepMpfHkd",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "exempt",
+        0
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "manual",
+          null
+        ],
+        [
+          "none",
+          null
+        ]
+      ],
+      "basis": "MPF mode enum (auto / exempt)"
+    },
+    "profitsTierModeField": {
+      "field": "profitsTierMode",
+      "outputId": "profitsTaxFinalHkd",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "connected_flat15",
+        72300
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "corp",
+          null
+        ],
+        [
+          "flat",
+          null
+        ]
+      ],
+      "basis": "Profits tax tier eligibility enum (two_tier / connected_flat15)"
+    }
+  },
+  "boundaries": {
+    "mpfMinAnnualCliff": {
+      "field": "businessProfitHkd",
+      "outputId": "sepMpfHkd",
+      "evaluationDate": "2026-06-01",
+      "before": [
+        "85199",
+        0
+      ],
+      "at": [
+        "85200",
+        4260
+      ],
+      "after": [
+        "85201",
+        4260
+      ],
+      "basis": "MPFA SEP minimum relevant income HK$85,200/yr: < 85,200 pays HK$0; >= 85,200 pays 5%"
+    },
+    "mpfMaxCapCliff": {
+      "field": "businessProfitHkd",
+      "outputId": "sepMpfHkd",
+      "evaluationDate": "2026-06-01",
+      "before": [
+        "359980",
+        17999
+      ],
+      "at": [
+        "360000",
+        18000
+      ],
+      "after": [
+        "360020",
+        18000
+      ],
+      "basis": "MPFA SEP mandatory contribution cap HK$18,000/yr at HK$360,000/yr profit"
+    },
+    "twoTier2mCliff": {
+      "field": "businessProfitHkd",
+      "outputId": "profitsTier2TaxHkd",
+      "evaluationDate": "2026-06-01",
+      "before": [
+        "2017999",
+        0
+      ],
+      "at": [
+        "2018000",
+        0
+      ],
+      "after": [
+        "2018010",
+        2
+      ],
+      "basis": "IRD Two-Tiered Profits Tax HK$2,000,000 assessable profit boundary (HK$2,018,000 gross after HK$18k MPF): <= 2M pays 0 tier-2; +10 pays 15% = 1.5 -> 2 HALF_UP"
+    }
+  }
+}

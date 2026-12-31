@@ -1,0 +1,160 @@
+{
+  "appId": "hk-freelance-tax",
+  "defaultEvaluationDate": "2026-06-01",
+  "defaults": {
+    "businessProfitHkd": "500000",
+    "otherSalaryHkd": "0",
+    "extraAllowanceHkd": "0",
+    "filingStatus": "single",
+    "childrenCount": "0",
+    "mpfMode": "auto",
+    "profitsTierMode": "two_tier"
+  },
+  "r230Probes": {
+    "amount": {
+      "digits": 0,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": ["500,000", null],
+      "min": "0",
+      "max": "20000000",
+      "extra": [
+        ["0", 0],
+        ["85200", 85200],
+        ["500000", 500000],
+        ["2000000", 2000000],
+        ["-1", null],
+        ["500000.5", null]
+      ],
+      "basis": "HK-PROFITS-HKD: Strict integer HKD parser (0..20000000, ungrouped, unsigned, 0 decimal places)"
+    },
+    "fields": {
+      "businessProfitField": {
+        "field": "businessProfitHkd",
+        "outputId": "profitsTaxFinalHkd",
+        "evaluationDate": "2026-06-01",
+        "valid": ["500000", 36150],
+        "cases": [["", null], ["-1", null], ["20000001", null], ["500,000", null], ["500000.5", null]],
+        "basis": "Annual net business profit in HKD (0..20000000, ungrouped integer)"
+      },
+      "otherSalaryField": {
+        "field": "otherSalaryHkd",
+        "outputId": "salariesTaxFinalHkd",
+        "evaluationDate": "2026-06-01",
+        "valid": ["400000", 22290],
+        "cases": [["", null], ["-100", null], ["20000001", null], ["400,000", null], ["400000.25", null]],
+        "basis": "Other annual salary income in HKD (0..20000000, ungrouped integer)"
+      },
+      "extraAllowanceField": {
+        "field": "extraAllowanceHkd",
+        "outputId": "totalAllowancesHkd",
+        "evaluationDate": "2026-06-01",
+        "valid": ["55000", 200000],
+        "cases": [["", null], ["-1", null], ["2000001", null], ["55,000", null], ["55000.5", null]],
+        "basis": "Extra allowances/deductions in HKD (0..2000000, ungrouped integer)"
+      },
+      "filingStatusField": {
+        "field": "filingStatus",
+        "outputId": "totalAllowancesHkd",
+        "evaluationDate": "2026-06-01",
+        "valid": ["married", 290000],
+        "cases": [["", null], ["joint", null], ["singleParent", null]],
+        "basis": "Filing status enum (single / married)"
+      },
+      "childrenCountField": {
+        "field": "childrenCount",
+        "outputId": "totalAllowancesHkd",
+        "evaluationDate": "2026-06-01",
+        "valid": ["2", 425000],
+        "cases": [["", null], ["-1", null], ["10", null], ["1.5", null]],
+        "basis": "Qualifying children integer (0..9)"
+      },
+      "mpfModeField": {
+        "field": "mpfMode",
+        "outputId": "sepMpfHkd",
+        "evaluationDate": "2026-06-01",
+        "valid": ["exempt", 0],
+        "cases": [["", null], ["manual", null], ["none", null]],
+        "basis": "MPF mode enum (auto / exempt)"
+      },
+      "profitsTierModeField": {
+        "field": "profitsTierMode",
+        "outputId": "profitsTaxFinalHkd",
+        "evaluationDate": "2026-06-01",
+        "valid": ["connected_flat15", 72300],
+        "cases": [["", null], ["corp", null], ["flat", null]],
+        "basis": "Profits tax tier eligibility enum (two_tier / connected_flat15)"
+      }
+    },
+    "boundaries": {
+      "mpfMinAnnualCliff": {
+        "field": "businessProfitHkd",
+        "outputId": "sepMpfHkd",
+        "evaluationDate": "2026-06-01",
+        "before": ["85199", 0],
+        "at": ["85200", 4260],
+        "after": ["85201", 4260],
+        "basis": "MPFA SEP minimum relevant income HK$85,200/yr: < 85,200 pays HK$0; >= 85,200 pays 5%"
+      },
+      "mpfMaxCapCliff": {
+        "field": "businessProfitHkd",
+        "outputId": "sepMpfHkd",
+        "evaluationDate": "2026-06-01",
+        "before": ["359980", 17999],
+        "at": ["360000", 18000],
+        "after": ["360020", 18000],
+        "basis": "MPFA SEP mandatory contribution cap HK$18,000/yr at HK$360,000/yr profit"
+      },
+      "twoTier2mCliff": {
+        "field": "businessProfitHkd",
+        "outputId": "profitsTier2TaxHkd",
+        "evaluationDate": "2026-06-01",
+        "before": ["2017999", 0],
+        "at": ["2018000", 0],
+        "after": ["2018010", 2],
+        "basis": "IRD Two-Tiered Profits Tax HK$2,000,000 assessable profit boundary (HK$2,018,000 gross after HK$18k MPF): <= 2M pays 0 tier-2; +10 pays 15% = 1.5 -> 2 HALF_UP"
+      }
+    }
+  },
+  "cases": [
+    ["O01", "2026/27 default solo HK$500k auto MPF", {}, {"sepMpfHkd": 18000, "assessableProfitHkd": 482000, "profitsTier1TaxHkd": 36150, "profitsTier2TaxHkd": 0, "profitsTaxFinalHkd": 36150, "separateTotalTaxHkd": 36150, "totalAllowancesHkd": 145000, "paNetChargeableIncomeHkd": 337000, "paProgressiveTaxHkd": 39290, "paStandardTaxHkd": 72300, "paTotalTaxHkd": 39290, "recommendedPath": "separate", "recommendedTaxHkd": 36150, "taxSavingsHkd": 3140}, "500k - 18k MPF = 482k; 7.5% = 36,150 vs PA 16k + 137k*17% = 39,290"],
+    ["O02", "LAW-SPEC Spot Check 1: HK$500k exempt MPF two-tier", {"mpfMode": "exempt"}, {"sepMpfHkd": 0, "assessableProfitHkd": 500000, "profitsTier1TaxHkd": 37500, "profitsTier2TaxHkd": 0, "profitsTaxFinalHkd": 37500, "paNetChargeableIncomeHkd": 355000, "paProgressiveTaxHkd": 42350, "paTotalTaxHkd": 42350, "recommendedPath": "separate", "taxSavingsHkd": 4850}, "500k * 7.5% = 37,500 vs PA 16k + 155k*17% = 42,350"],
+    ["O03", "LAW-SPEC Spot Check 2: HK$2M exact boundary exempt MPF", {"businessProfitHkd": "2000000", "mpfMode": "exempt"}, {"profitsTier1TaxHkd": 150000, "profitsTier2TaxHkd": 0, "profitsTaxFinalHkd": 150000, "paNetChargeableIncomeHkd": 1855000, "paProgressiveTaxHkd": 297350, "paStandardTaxHkd": 300000, "paUsedStandardRate": false, "paTotalTaxHkd": 297350, "recommendedPath": "separate", "taxSavingsHkd": 147350}, "2M * 7.5% = 150,000 vs PA prog 297,350 (< std 300,000)"],
+    ["O04", "LAW-SPEC Spot Check 3: HK$3M two-tier vs PA std rate", {"businessProfitHkd": "3000000", "mpfMode": "exempt"}, {"profitsTier1TaxHkd": 150000, "profitsTier2TaxHkd": 150000, "profitsTaxFinalHkd": 300000, "paProgressiveTaxHkd": 467350, "paStandardTaxHkd": 450000, "paUsedStandardRate": true, "paTotalTaxHkd": 450000, "recommendedPath": "separate", "taxSavingsHkd": 150000}, "2M*7.5% + 1M*15% = 300k vs PA std 3M*15% = 450k"],
+    ["O05", "LAW-SPEC Spot Check 4: Connected entity flat 15% on HK$1M", {"businessProfitHkd": "1000000", "mpfMode": "exempt", "profitsTierMode": "connected_flat15"}, {"profitsTier1TaxHkd": 0, "profitsTier2TaxHkd": 150000, "profitsTaxFinalHkd": 150000, "paNetChargeableIncomeHkd": 855000, "paProgressiveTaxHkd": 127350, "paTotalTaxHkd": 127350, "recommendedPath": "pa", "taxSavingsHkd": 22650}, "Connected flat 15% = 150k vs PA prog 127,350 -> PA saves 22,650"],
+    ["O06", "LAW-SPEC Spot Check 5: Zero profit", {"businessProfitHkd": "0"}, {"sepMpfHkd": 0, "assessableProfitHkd": 0, "profitsTaxFinalHkd": 0, "separateTotalTaxHkd": 0, "paTotalTaxHkd": 0, "recommendedPath": "tie", "recommendedTaxHkd": 0, "taxSavingsHkd": 0, "separateEffRateBps": 0, "paEffRateBps": 0}, "Zero income yields zero tax on both paths"],
+    ["O07", "LAW-SPEC Spot Check 6: Married + 2 children HK$500k auto MPF", {"filingStatus": "married", "childrenCount": "2"}, {"sepMpfHkd": 18000, "assessableProfitHkd": 482000, "totalAllowancesHkd": 570000, "profitsTaxFinalHkd": 36150, "paNetChargeableIncomeHkd": 0, "paTotalTaxHkd": 0, "recommendedPath": "pa", "taxSavingsHkd": 36150}, "2026/27 allowances 290k + 2*140k = 570k > 482k -> PA HK$0"],
+    ["O08", "MPF below minimum HK$85,199", {"businessProfitHkd": "85199"}, {"sepMpfHkd": 0, "assessableProfitHkd": 85199, "profitsTier1TaxHkd": 6390, "paNetChargeableIncomeHkd": 0, "paTotalTaxHkd": 0, "recommendedPath": "pa", "taxSavingsHkd": 6390}, "85199 < 85200 -> 0 MPF; 85199*7.5% = 6389.925 -> 6390"],
+    ["O09", "MPF exact minimum HK$85,200 HALF_UP check", {"businessProfitHkd": "85200"}, {"sepMpfHkd": 4260, "assessableProfitHkd": 80940, "profitsTier1TaxHkd": 6071, "paTotalTaxHkd": 0, "recommendedPath": "pa", "taxSavingsHkd": 6071}, "85200*5% = 4260; 80940*7.5% = 6070.5 -> HALF_UP 6071"],
+    ["O10", "MPF mid-range HK$200k", {"businessProfitHkd": "200000"}, {"sepMpfHkd": 10000, "assessableProfitHkd": 190000, "profitsTier1TaxHkd": 14250, "paNetChargeableIncomeHkd": 45000, "paProgressiveTaxHkd": 900, "recommendedPath": "pa", "taxSavingsHkd": 13350}, "200k - 10k MPF = 190k; PA NCI 45k*2% = 900 vs Profits 14,250"],
+    ["O11", "MPF exact cap HK$360k", {"businessProfitHkd": "360000"}, {"sepMpfHkd": 18000, "assessableProfitHkd": 342000, "profitsTier1TaxHkd": 25650, "paNetChargeableIncomeHkd": 197000, "paProgressiveTaxHkd": 15580, "recommendedPath": "pa", "taxSavingsHkd": 10070}, "360k*5% = 18k cap; PA NCI 197k -> 9k + 47k*14% = 15,580"],
+    ["O12", "PA Band 1 exact HK$50k NCI", {"businessProfitHkd": "195000", "mpfMode": "exempt"}, {"paNetChargeableIncomeHkd": 50000, "paProgressiveTaxHkd": 1000, "profitsTaxFinalHkd": 14625, "recommendedPath": "pa", "taxSavingsHkd": 13625}, "195k - 145k = 50k @ 2% = 1,000"],
+    ["O13", "PA Band 2 exact HK$100k NCI", {"businessProfitHkd": "245000", "mpfMode": "exempt"}, {"paNetChargeableIncomeHkd": 100000, "paProgressiveTaxHkd": 4000, "profitsTaxFinalHkd": 18375, "recommendedPath": "pa", "taxSavingsHkd": 14375}, "245k - 145k = 100k -> 1k + 3k = 4,000"],
+    ["O14", "PA Band 3 exact HK$150k NCI", {"businessProfitHkd": "295000", "mpfMode": "exempt"}, {"paNetChargeableIncomeHkd": 150000, "paProgressiveTaxHkd": 9000, "profitsTaxFinalHkd": 22125, "recommendedPath": "pa", "taxSavingsHkd": 13125}, "295k - 145k = 150k -> 1k + 3k + 5k = 9,000"],
+    ["O15", "PA Band 4 exact HK$200k NCI", {"businessProfitHkd": "345000", "mpfMode": "exempt"}, {"paNetChargeableIncomeHkd": 200000, "paProgressiveTaxHkd": 16000, "profitsTaxFinalHkd": 25875, "recommendedPath": "pa", "taxSavingsHkd": 9875}, "345k - 145k = 200k -> 1k + 3k + 5k + 7k = 16,000"],
+    ["O16", "Crossover just below: HK$445k exempt", {"businessProfitHkd": "445000", "mpfMode": "exempt"}, {"profitsTaxFinalHkd": 33375, "paNetChargeableIncomeHkd": 300000, "paProgressiveTaxHkd": 33000, "recommendedPath": "pa", "taxSavingsHkd": 375}, "Profits 33,375 vs PA 33,000 -> PA wins by 375"],
+    ["O17", "Crossover just above: HK$455k exempt", {"businessProfitHkd": "455000", "mpfMode": "exempt"}, {"profitsTaxFinalHkd": 34125, "paNetChargeableIncomeHkd": 310000, "paProgressiveTaxHkd": 34700, "recommendedPath": "separate", "taxSavingsHkd": 575}, "Profits 34,125 vs PA 34,700 -> Separate wins by 575"],
+    ["O18", "Exact crossover tie: HK$448,947 exempt", {"businessProfitHkd": "448947", "mpfMode": "exempt"}, {"profitsTaxFinalHkd": 33671, "paProgressiveTaxHkd": 33671, "paTotalTaxHkd": 33671, "recommendedPath": "tie", "taxSavingsHkd": 0}, "Both Profits Tax and PA round to exact HK$33,671"],
+    ["O19", "Two-tier just below HK$2M: HK$1,999,999", {"businessProfitHkd": "1999999", "mpfMode": "exempt"}, {"profitsTier1TaxHkd": 150000, "profitsTier2TaxHkd": 0, "profitsTaxFinalHkd": 150000}, "1999999*7.5% = 149999.925 -> 150,000"],
+    ["O20", "Two-tier just above HK$2M: HK$2,000,100", {"businessProfitHkd": "2000100", "mpfMode": "exempt"}, {"profitsTier1TaxHkd": 150000, "profitsTier2TaxHkd": 15, "profitsTaxFinalHkd": 150015}, "2M*7.5% + 100*15% = 150,015"],
+    ["O21", "High earner preset HK$2.5M auto MPF", {"businessProfitHkd": "2500000"}, {"sepMpfHkd": 18000, "assessableProfitHkd": 2482000, "profitsTier1TaxHkd": 150000, "profitsTier2TaxHkd": 72300, "profitsTaxFinalHkd": 222300, "paStandardTaxHkd": 372300, "paUsedStandardRate": true, "paTotalTaxHkd": 372300, "recommendedPath": "separate", "taxSavingsHkd": 150000}, "2482k -> 150k + 72.3k = 222.3k vs PA std 372.3k"],
+    ["O22", "PA two-tier standard exact HK$5M", {"businessProfitHkd": "5000000", "mpfMode": "exempt"}, {"profitsTier1TaxHkd": 150000, "profitsTier2TaxHkd": 450000, "profitsTaxFinalHkd": 600000, "paStandardTaxHkd": 750000, "paUsedStandardRate": true, "paTotalTaxHkd": 750000, "recommendedPath": "separate", "taxSavingsHkd": 150000}, "PA std 5M*15% = 750k vs Profits 600k"],
+    ["O23", "PA two-tier standard 16% above HK$5M: HK$6M", {"businessProfitHkd": "6000000", "mpfMode": "exempt"}, {"profitsTier1TaxHkd": 150000, "profitsTier2TaxHkd": 600000, "profitsTaxFinalHkd": 750000, "paStandardTaxHkd": 910000, "paUsedStandardRate": true, "paTotalTaxHkd": 910000, "recommendedPath": "separate", "taxSavingsHkd": 160000}, "PA std 750k + 1M*16% = 910k vs Profits 750k"],
+    ["O24", "Connected flat 15% beats PA 16% standard above HK$5M", {"businessProfitHkd": "6000000", "mpfMode": "exempt", "profitsTierMode": "connected_flat15"}, {"profitsTier1TaxHkd": 0, "profitsTier2TaxHkd": 900000, "profitsTaxFinalHkd": 900000, "paStandardTaxHkd": 910000, "paTotalTaxHkd": 910000, "recommendedPath": "separate", "taxSavingsHkd": 10000}, "Connected flat 15% = 900k < PA 16% top std = 910k"],
+    ["O25", "Married exact 2026/27 allowance HK$290k", {"businessProfitHkd": "290000", "mpfMode": "exempt", "filingStatus": "married"}, {"totalAllowancesHkd": 290000, "profitsTaxFinalHkd": 21750, "paNetChargeableIncomeHkd": 0, "paTotalTaxHkd": 0, "recommendedPath": "pa", "taxSavingsHkd": 21750}, "Married allowance HK$290,000 wipes out PA tax"],
+    ["O26", "Married + 1 child HK$600k exempt", {"businessProfitHkd": "600000", "mpfMode": "exempt", "filingStatus": "married", "childrenCount": "1"}, {"totalAllowancesHkd": 430000, "profitsTaxFinalHkd": 45000, "paNetChargeableIncomeHkd": 170000, "paProgressiveTaxHkd": 11800, "recommendedPath": "pa", "taxSavingsHkd": 33200}, "290k + 140k = 430k; NCI 170k -> 9k + 20k*14% = 11,800"],
+    ["O27", "Married + 3 children + extra HK$110k on HK$1M", {"businessProfitHkd": "1000000", "mpfMode": "exempt", "filingStatus": "married", "childrenCount": "3", "extraAllowanceHkd": "110000"}, {"totalAllowancesHkd": 820000, "profitsTaxFinalHkd": 75000, "paNetChargeableIncomeHkd": 180000, "paProgressiveTaxHkd": 13200, "recommendedPath": "pa", "taxSavingsHkd": 61800}, "290k + 420k + 110k = 820k; NCI 180k -> 13,200"],
+    ["O28", "Side-hustle profit HK$200k + salary HK$400k exempt", {"businessProfitHkd": "200000", "otherSalaryHkd": "400000", "mpfMode": "exempt"}, {"profitsTaxFinalHkd": 15000, "salariesTaxFinalHkd": 25350, "separateTotalTaxHkd": 40350, "paCombinedNetIncomeHkd": 600000, "paNetChargeableIncomeHkd": 455000, "paTotalTaxHkd": 59350, "recommendedPath": "separate", "taxSavingsHkd": 19000}, "Salary uses allowances; Separate 40,350 beats PA 59,350"],
+    ["O29", "Low profit HK$100k + low salary HK$60k exempt", {"businessProfitHkd": "100000", "otherSalaryHkd": "60000", "mpfMode": "exempt"}, {"profitsTaxFinalHkd": 7500, "salariesTaxFinalHkd": 0, "separateTotalTaxHkd": 7500, "paCombinedNetIncomeHkd": 160000, "paNetChargeableIncomeHkd": 15000, "paTotalTaxHkd": 300, "recommendedPath": "pa", "taxSavingsHkd": 7200}, "PA absorbs unused allowance -> 300 vs 7,500"],
+    ["O30", "Dual income HK$300k profit + HK$200k salary auto MPF", {"businessProfitHkd": "300000", "otherSalaryHkd": "200000"}, {"sepMpfHkd": 15000, "empMpfHkd": 10000, "assessableProfitHkd": 285000, "netSalaryHkd": 190000, "profitsTaxFinalHkd": 21375, "salariesTaxFinalHkd": 900, "separateTotalTaxHkd": 22275, "paCombinedNetIncomeHkd": 475000, "paTotalTaxHkd": 38100, "recommendedPath": "separate", "taxSavingsHkd": 15825}, "Separate 21,375 + 900 = 22,275 vs PA 38,100"],
+    ["O31", "2025/26 Historical RuleSet HK$500k exempt single", {"mpfMode": "exempt"}, {"totalAllowancesHkd": 132000, "profitsTaxRawHkd": 37500, "profitsWaiverHkd": 3000, "profitsTaxFinalHkd": 34500, "paNetChargeableIncomeHkd": 368000, "paWaiverHkd": 3000, "paTotalTaxHkd": 41560, "recommendedPath": "separate", "taxSavingsHkd": 7060}, "2025/26 Basic $132k + $3,000 waiver cap per case", "2025-06-01"],
+    ["O32", "2025/26 Historical RuleSet married + 2 children HK$600k", {"businessProfitHkd": "600000", "mpfMode": "exempt", "filingStatus": "married", "childrenCount": "2"}, {"totalAllowancesHkd": 524000, "profitsWaiverHkd": 3000, "profitsTaxFinalHkd": 42000, "paNetChargeableIncomeHkd": 76000, "paWaiverHkd": 2560, "paTotalTaxHkd": 0, "recommendedPath": "pa", "taxSavingsHkd": 42000}, "2025/26 Married $264k + 2*$130k = $524k; PA $2,560 fully waived", "2025-06-01"],
+    ["O33", "2025/26 Historical dual-waiver advantage (profit + salary)", {"businessProfitHkd": "100000", "otherSalaryHkd": "250000", "mpfMode": "exempt"}, {"profitsTaxFinalHkd": 4500, "salariesTaxFinalHkd": 2800, "separateTotalTaxHkd": 7300, "paWaiverHkd": 3000, "paTotalTaxHkd": 16060, "recommendedPath": "separate", "taxSavingsHkd": 8760}, "Separate gets $3k waiver on Profits + $3k on Salaries", "2025-06-01"],
+    ["O34", "Max ceiling HK$20M auto MPF two-tier", {"businessProfitHkd": "20000000"}, {"sepMpfHkd": 18000, "assessableProfitHkd": 19982000, "profitsTier1TaxHkd": 150000, "profitsTier2TaxHkd": 2697300, "profitsTaxFinalHkd": 2847300, "paStandardTaxHkd": 3147120, "paUsedStandardRate": true, "paTotalTaxHkd": 3147120, "recommendedPath": "separate", "taxSavingsHkd": 299820}, "Max input 20M - 18k MPF -> Profits 2,847,300 vs PA 3,147,120"]
+  ]
+}
