@@ -1,0 +1,1907 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; base-uri 'none'; form-action 'none'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="HK Profits Tax vs PA — compare Hong Kong unincorporated two-tier Profits Tax (7.5%/15%) against Personal Assessment (PA) offline for 2025/26.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="HK Profits Tax vs PA">
+  <meta property="og:description" content="Compare Hong Kong sole-proprietor two-tier Profits Tax (7.5% / 15%) against Personal Assessment (PA) and find your crossover point offline.">
+  <title>HK Profits Tax vs PA</title>
+  <meta name="robots" content="noindex">
+  <style>
+:root {
+  --bg: #f5f3ec;
+  --surface: #fffef9;
+  --ink: #252f28;
+  --muted: #5b665e;
+  --accent: #2f5746;
+  --accent-soft: #e6eee9;
+  --pa: #2a5d7c;
+  --pa-soft: #e6eff5;
+  --warn: #9a5b13;
+  --warn-soft: #fbf2e1;
+  --danger: #a63429;
+  --danger-soft: #faeae8;
+  --line: #e2e0d5;
+  --soft: #ebe8dd;
+  --radius: 14px;
+  --tap-min: 44px;
+  font: 100%/1.45 system-ui, -apple-system, "PingFang HK", "Noto Sans TC", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+* { box-sizing: border-box }
+
+[hidden] { display: none !important; }
+:root { --top-gap: 40px }
+@supports (height: 1svh) {
+  :root { --top-gap: clamp(40px, 6svh, 72px) }
+}
+@media (max-height: 500px) {
+  :root { --top-gap: 28px }
+}
+
+body {
+  margin: 0;
+  padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap)) max(14px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  justify-items: center;
+}
+
+main {
+  width: min(100%, 48rem);
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.title-row strong {
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.region-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+
+.ver-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  user-select: text;
+}
+
+.beta-tag { color: var(--muted); font-weight: 500 }
+.byline { color: var(--muted); opacity: 0.85 }
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+
+button, select, input[type="number"], #offline {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  font: inherit;
+  border: 0;
+  border-radius: 11px;
+  background: var(--soft);
+  color: inherit;
+  padding: 8px 10px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+#language {
+  min-width: max(7.4rem, 112px);
+  max-width: none;
+  white-space: nowrap;
+  font-size: 0.94rem;
+}
+
+button:active { filter: brightness(0.92) }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.hero-card { gap: 10px }
+
+.hero-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.status-pill {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.status-pill[data-winner="pa"] { background: var(--pa-soft); color: var(--pa) }
+.status-pill[data-winner="tie"] { background: var(--warn-soft); color: var(--warn) }
+
+.hero-metric {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+#savingsValue {
+  font-size: clamp(2rem, 6.5vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.sub-metric {
+  font-size: 0.92rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cmp-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 10px 12px;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.cmp-card[data-winner="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+#cardPa[data-winner="true"] {
+  border-color: var(--pa);
+  background: var(--pa-soft);
+}
+
+.cmp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.cmp-badge {
+  display: none;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+}
+
+#cardPa[data-winner="true"] .cmp-badge {
+  background: var(--pa);
+}
+
+.cmp-card[data-winner="true"] .cmp-badge {
+  display: inline-block;
+}
+
+.cmp-val {
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.hero-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.num { font-variant-numeric: tabular-nums }
+.muted { color: var(--muted); font-size: 0.82rem }
+.accent-text { color: var(--accent) }
+
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.num-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.stepper {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: center;
+}
+
+.stepper button {
+  min-width: 52px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  background: var(--soft);
+}
+
+.stepper input[type="number"] {
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  cursor: text;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+  min-height: 36px;
+}
+
+.pill-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pill-sm {
+  flex: 1 1 0;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 8px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.pill-sm[aria-pressed="true"] {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.mode-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.mode-btn {
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 8px 10px;
+  min-height: 44px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  line-height: 1.25;
+}
+
+.mode-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chart-title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.legend {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 3px;
+  border-radius: 2px;
+}
+.swatch-sep { background: var(--accent) }
+.swatch-pa { border-top: 2.5px dashed var(--pa); height: 0 }
+
+.svg-wrap {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+#taxSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.inspect-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.bd-cell {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: grid;
+  gap: 2px;
+}
+
+.bd-cell span {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.bd-cell strong {
+  font-size: 0.9rem;
+}
+
+.action-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  flex: 1 1 10rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 600;
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-secondary {
+  flex: 1 1 7rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 600;
+  background: var(--soft);
+  border: 1px solid var(--line);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  padding: 8px 14px;
+}
+
+.btn-ico {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.disclaimer {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+@media (max-width: 600px) {
+  .compare-grid { grid-template-columns: 1fr }
+  .num-grid { grid-template-columns: 1fr }
+  .breakdown-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+
+dialog {
+  color: inherit;
+  width: min(92vw, 30rem);
+  max-height: 86dvh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  padding: 20px;
+}
+dialog::backdrop { background: #262d294d }
+dialog form { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+h2 { margin: 0 }
+h3 { margin: 1rem 0 .25rem; font-size: 1rem }
+p { margin-top: .25rem }
+
+.help-section {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.rule-list {
+  display: grid;
+  gap: 6px;
+  margin-block: 8px;
+}
+
+.rule-btn {
+  text-align: start;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.rule-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+#offline { display: block; margin-top: 1rem; text-align: center; text-decoration: none }
+footer { border-top: 1px solid #d3d3c9; margin-top: 1.5rem; padding-top: 1rem; font-size: .92rem }
+.footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: .25rem }
+.footer-links a { min-height: 44px; display: inline-flex; align-items: center }
+footer a, summary { color: var(--accent); cursor: pointer }
+pre { white-space: pre-wrap; overflow-wrap: anywhere }
+
+#update[hidden] { display: none }
+#update { max-width: 100%; padding: 8px 12px; border-radius: 10px; background: var(--soft); overflow-wrap: anywhere; margin-top: 12px }
+#update:disabled { opacity: .6 }
+#updateStatus:not(:empty) { display: block; margin-block: 6px; font-size: .94rem }
+#offline { overflow-wrap: anywhere }
+
+#versions { margin-block: 1rem; border-block: 1px solid var(--line, #d3d3c9); overflow-wrap: anywhere }
+#versions summary { display: list-item; margin: 0; padding-block: 12px; min-height: 46px; font-weight: 600; cursor: pointer }
+#versions[open] { padding-bottom: 10px }
+#versions p { margin: 6px 0 12px; font-size: .94rem; line-height: 1.5 }
+.current-version { font-weight: 600 }
+#pastVersions { list-style: none; padding: 0; margin: 0 }
+#pastVersions li { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line, #d3d3c9); flex-wrap: wrap }
+#pastVersions div { flex: 1 0 6rem; font-weight: 600; font-variant-numeric: tabular-nums }
+#pastVersions time { display: block; font-weight: 400; font-size: .85rem; color: var(--muted) }
+#pastVersions a, #allVersions { display: flex; align-items: center; justify-content: center; font: inherit; color: inherit; background: var(--soft); text-decoration: none; padding: 8px 12px; border-radius: 12px; min-width: 48px; min-height: 44px; text-align: center; touch-action: manipulation }
+#pastVersions span { display: flex; flex-wrap: wrap; gap: 6px; flex: 2 0 max-content; max-width: 100% }
+#pastVersions a { flex: 1 0 auto; min-width: 4rem; max-width: 100%; overflow-wrap: break-word }
+#allVersions { width: 100%; margin-top: 4px; cursor: pointer }
+#versions [hidden] { display: none }
+#versions :focus-visible { outline: 2px solid currentColor; outline-offset: -2px }
+#pastVersions a:active { opacity: .72 }
+
+#toast {
+  position: fixed;
+  inset: auto auto calc(env(safe-area-inset-bottom, 0px) + 18px) 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: .92rem;
+  max-width: min(92vw, 26rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  box-shadow: 0 6px 20px #0003;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .18s ease;
+}
+#toast:not(:popover-open):not(.show) { display: none; }
+#toast:popover-open, #toast.show { opacity: 1 }
+#toast.has-action { pointer-events: auto }
+#undoBtn[hidden] { display: none }
+#undoBtn {
+  min-width: auto;
+  min-height: 36px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <strong id="appTitle">HK Profits Tax vs PA</strong>
+          <span class="region-badge" data-text="regionBadge">HK Only</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <section class="card hero-card" aria-live="polite">
+      <div class="hero-head">
+        <span class="label" data-text="heroLabel">Recommended tax election</span>
+        <span id="recPill" class="status-pill" data-winner="separate">Do NOT elect PA</span>
+      </div>
+      <div class="hero-metric">
+        <output id="savingsValue" dir="ltr">HK$0</output>
+        <span id="savingsSub" class="sub-metric"></span>
+      </div>
+
+      <div class="compare-grid">
+        <div id="cardSeparate" class="cmp-card" data-winner="false">
+          <div class="cmp-head">
+            <span data-text="sepTitle">Two-Tier Profits Tax</span>
+            <span class="cmp-badge" data-text="bestBadge">Lowest</span>
+          </div>
+          <strong id="sepTax" class="cmp-val num" dir="ltr">HK$0</strong>
+          <small id="sepDetail" class="muted num"></small>
+        </div>
+        <div id="cardPa" class="cmp-card" data-winner="false">
+          <div class="cmp-head">
+            <span data-text="paTitle">Personal Assessment (PA)</span>
+            <span class="cmp-badge" data-text="bestBadge">Lowest</span>
+          </div>
+          <strong id="paTax" class="cmp-val num" dir="ltr">HK$0</strong>
+          <small id="paDetail" class="muted num"></small>
+        </div>
+      </div>
+
+      <div class="hero-foot">
+        <span class="muted" data-text="crossoverLabel">PA crossover point</span>
+        <strong id="crossoverValue" class="num" dir="ltr">—</strong>
+      </div>
+
+      <div class="action-row">
+        <button id="shareResult" type="button" class="btn-primary">
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5 15.4 17.5M15.4 6.5 8.6 10.5"/></svg>
+          <span data-text="shareResult">Share result</span>
+        </button>
+        <button id="copySummary" type="button" class="btn-secondary">
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span data-text="copySummary">Copy</span>
+        </button>
+        <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Reset</button>
+      </div>
+    </section>
+
+    <section class="card controls-card">
+      <div class="field">
+        <div class="field-head">
+          <label for="profit" class="label" data-text="profitLabel">Net business profit (HK$/yr)</label>
+          <small id="profitMpfNote" class="muted num"></small>
+        </div>
+        <div class="stepper">
+          <button id="profitDown" type="button" aria-label="-20,000">−20k</button>
+          <input id="profit" type="number" inputmode="numeric" min="0" max="20000000" step="5000" value="480000">
+          <button id="profitUp" type="button" aria-label="+20,000">+20k</button>
+        </div>
+        <input id="profitRange" type="range" min="0" max="2500000" step="10000" value="480000" aria-label="Business profit slider">
+      </div>
+
+      <div class="num-grid">
+        <div class="field">
+          <label for="salary" class="label" data-text="salaryLabel">Other salary income (HK$/yr)</label>
+          <div class="stepper">
+            <button id="salaryDown" type="button" aria-label="-20,000">−20k</button>
+            <input id="salary" type="number" inputmode="numeric" min="0" max="20000000" step="5000" value="0">
+            <button id="salaryUp" type="button" aria-label="+20,000">+20k</button>
+          </div>
+          <div class="pill-row" role="group" aria-label="Salary presets">
+            <button type="button" class="pill-sm" data-salary="0">$0</button>
+            <button type="button" class="pill-sm" data-salary="180000">180k</button>
+            <button type="button" class="pill-sm" data-salary="360000">360k</button>
+            <button type="button" class="pill-sm" data-salary="600000">600k</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="extraAllowance" class="label" data-text="extraLabel">Extra allowances / deductions (HK$)</label>
+          <div class="stepper">
+            <button id="extraDown" type="button" aria-label="-10,000">−10k</button>
+            <input id="extraAllowance" type="number" inputmode="numeric" min="0" max="2000000" step="5000" value="0">
+            <button id="extraUp" type="button" aria-label="+10,000">+10k</button>
+          </div>
+          <small class="muted" data-text="extraHint">e.g. Dependent parent $50k–$100k, VHIS, home loan</small>
+        </div>
+      </div>
+
+      <div class="num-grid">
+        <div class="field">
+          <span class="label" data-text="statusLabel">Filing status</span>
+          <div class="mode-row" role="group">
+            <button type="button" class="mode-btn" data-status="single" data-text="statusSingle">Single ($132k)</button>
+            <button type="button" class="mode-btn" data-status="married" data-text="statusMarried">Married ($264k)</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label" data-text="childrenLabel">Children ($120k each)</span>
+          <div class="pill-row" role="group">
+            <button type="button" class="pill-sm" data-children="0">0</button>
+            <button type="button" class="pill-sm" data-children="1">1</button>
+            <button type="button" class="pill-sm" data-children="2">2</button>
+            <button type="button" class="pill-sm" data-children="3">3</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="label" data-text="mpfLabel">Mandatory MPF (5%, max HK$18,000)</span>
+        <div class="mode-row" role="group">
+          <button type="button" class="mode-btn" data-mpf="auto" data-text="mpfAuto">Auto deduct 5% MPF</button>
+          <button type="button" class="mode-btn" data-mpf="none" data-text="mpfNone">Exempt / Already deducted</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card chart-card">
+      <div class="chart-head">
+        <h2 class="chart-title" data-text="chartTitle">Tax Curve by Profit (2025/26)</h2>
+        <div class="legend" dir="ltr">
+          <span class="leg-item"><i class="swatch swatch-sep"></i><span data-text="legendSep">Profits Tax</span></span>
+          <span class="leg-item"><i class="swatch swatch-pa"></i><span data-text="legendPa">PA</span></span>
+        </div>
+      </div>
+
+      <div class="svg-wrap">
+        <svg id="taxSvg" viewBox="0 0 640 246" role="img" aria-label="Profits Tax vs Personal Assessment curve"></svg>
+      </div>
+
+      <div class="inspect-bar">
+        <label for="inspectProfit" class="label" data-text="inspectLabel">Inspect profit level</label>
+        <strong id="inspectVal" class="num" dir="ltr">HK$480,000</strong>
+      </div>
+      <input id="inspectProfit" type="range" min="0" max="2500000" step="10000" value="480000">
+
+      <div class="breakdown-grid">
+        <div class="bd-cell">
+          <span data-text="bdProfitLabel">Assessable profit</span>
+          <strong id="bdProfit" class="num" dir="ltr">HK$0</strong>
+        </div>
+        <div class="bd-cell">
+          <span data-text="bdSepLabel">Separate tax</span>
+          <strong id="bdSep" class="num" dir="ltr">HK$0</strong>
+        </div>
+        <div class="bd-cell">
+          <span data-text="bdPaLabel">PA tax</span>
+          <strong id="bdPa" class="num" dir="ltr">HK$0</strong>
+        </div>
+        <div class="bd-cell">
+          <span data-text="bdDiffLabel">Tax saved</span>
+          <strong id="bdDiff" class="num accent-text" dir="ltr">HK$0</strong>
+        </div>
+      </div>
+
+      <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+    </section>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help &amp; Rules</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+
+    <section class="help-section">
+      <h3 data-text="tierHeading">Profits Tax Tier Eligibility</h3>
+      <div class="rule-list" role="group">
+        <button type="button" class="rule-btn" data-tier="twoTier" data-text="tierTwo">Two-Tier (7.5% first $2M / 15% excess)</button>
+        <button type="button" class="rule-btn" data-tier="connected15" data-text="tierFlat">Connected Entity (Flat 15%)</button>
+      </div>
+
+      <h3 data-text="waiverHeading">One-off Tax Reduction</h3>
+      <div class="rule-list" role="group">
+        <button type="button" class="rule-btn" data-waiver="3000" data-text="waiver2526">2025/26 Budget (100%, cap HK$3,000)</button>
+        <button type="button" class="rule-btn" data-waiver="1500" data-text="waiver2425">2024/25 Baseline (cap HK$1,500)</button>
+        <button type="button" class="rule-btn" data-waiver="0" data-text="waiverNone">No reduction (HK$0)</button>
+      </div>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="regionHeading">Applicable Region &amp; Official Constants</h3>
+      <p data-text="regionNotice"></p>
+    </section>
+
+    <p data-text="fixedVersion"></p>
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=hk-freelance-tax&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 TaiOne
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undo">Undo</button>
+  </div>
+<script>
+const RELEASE = 'v002';
+</script>
+<script>
+'use strict';
+
+// (A)-class Hong Kong region-specific app: UI supports Traditional Chinese (zh-TW / zh-HK) + English (en).
+// Unsupported primary browser languages fall back to English per webapp-kit/languages.md.
+const messages = {
+  "en": {
+    "name": "English",
+    "appTitle": "HK Profits Tax vs PA",
+    "regionBadge": "HK Only",
+    "language": "Language",
+    "auto": "Automatic",
+    "help": "Help & Rules",
+    "close": "Close",
+    "heroLabel": "Recommended tax election",
+    "pillSeparate": "Do NOT elect PA",
+    "pillPa": "Elect Personal Assessment",
+    "pillTie": "Same tax (Either option)",
+    "savingsPrefix": "Save ",
+    "savingsSubTpl": "Saves {pct}% · Eff. rate {winRate}% vs {loseRate}%",
+    "savingsTieSub": "Both paths yield HK${tax} total tax",
+    "sepTitle": "Two-Tier Profits Tax",
+    "paTitle": "Personal Assessment (PA)",
+    "bestBadge": "Lowest",
+    "sepDetailTpl": "Profits HK${prof} + Sal. HK${sal} ({rate}%)",
+    "paDetailStdTpl": "Two-tier std rate · Eff. {rate}%",
+    "paDetailProgTpl": "Allowances HK${allow} · Eff. {rate}%",
+    "crossoverLabel": "PA crossover point",
+    "crossoverProfitTpl": "HK${profit} business profit",
+    "crossoverSepAlways": "Two-tier Profits Tax wins at all levels",
+    "crossoverPaAlways": "PA wins up to HK$5.0M+",
+    "shareResult": "Share result",
+    "copySummary": "Copy",
+    "reset": "Reset",
+    "copied": "Comparison copied to clipboard.",
+    "copyFallback": "Copy failed. Please select text from the screen.",
+    "shared": "Shared comparison summary.",
+    "resetDone": "Inputs reset.",
+    "undo": "Undo",
+    "profitLabel": "Net business profit (HK$/yr)",
+    "mpfDeductedNote": "SEP MPF deducted: −HK${mpf}",
+    "mpfNoNote": "Assessable profit: HK${prof}",
+    "salaryLabel": "Other salary income (HK$/yr)",
+    "extraLabel": "Extra allowances / deductions (HK$)",
+    "extraHint": "e.g. Dependent parent $50k–$100k, VHIS, home loan",
+    "statusLabel": "Filing status",
+    "statusSingle": "Single ($132k)",
+    "statusMarried": "Married ($264k)",
+    "childrenLabel": "Children ($120k each)",
+    "mpfLabel": "Mandatory MPF (5%, max HK$18,000)",
+    "mpfAuto": "Auto deduct 5% MPF",
+    "mpfNone": "Exempt / Already deducted",
+    "chartTitle": "Tax Curve by Profit (2025/26)",
+    "legendSep": "Profits Tax (+Sal.)",
+    "legendPa": "Personal Assessment",
+    "inspectLabel": "Inspect profit level",
+    "bdProfitLabel": "Assessable profit",
+    "bdSepLabel": "Separate tax",
+    "bdPaLabel": "PA tax",
+    "bdDiffLabel": "Tax saved",
+    "bdDiffSep": "Profits −HK${amt}",
+    "bdDiffPa": "PA −HK${amt}",
+    "bdDiffTie": "HK$0",
+    "disclaimerShort": "Local estimate only (Hong Kong IRD 2025/26 rules). Not official tax, legal, or financial advice.",
+    "tierHeading": "Profits Tax Tier Eligibility",
+    "tierTwo": "Two-Tier (7.5% first HK$2M / 15% excess)",
+    "tierFlat": "Connected Entity (Flat 15%)",
+    "waiverHeading": "One-off Tax Reduction",
+    "waiver2526": "2025/26 Budget (100%, cap HK$3,000/case)",
+    "waiver2425": "2024/25 Baseline (cap HK$1,500/case)",
+    "waiverNone": "No reduction (HK$0)",
+    "regionHeading": "Applicable Region & Official Constants",
+    "regionNotice": "Built exclusively for Hong Kong (HK) unincorporated sole proprietors / freelancers under 2025/26 IRD rules: unincorporated Two-Tier Profits Tax (7.5% up to HK$2M, 15% above), Personal Assessment progressive rates (2%/6%/10%/14%/17% on $50k bands) capped by Two-Tiered Standard Rates (15% up to HK$5M, 16% above), Basic Allowance HK$132,000 / Married HK$264,000 / Child HK$120,000, SEP MPF 5% (HK$85,200 min, HK$18,000 max), and 2025/26 100% tax reduction capped at HK$3,000 per tax case. Local reference only — not official tax, legal, or financial advice.",
+    "summaryTemplate": "HK Profits Tax vs PA (2025/26)\nProfit: HK${profit} · Salary: HK${salary}\nTwo-Tier Profits (+Sal.): HK${sepTax}\nPersonal Assessment (PA): HK${paTax}\nVerdict: {verdict}",
+    "pastTitle": "Version history",
+    "pastCurrent": "Current version",
+    "pastHint": "Open a fixed version in a new tab with separate settings, or download its HTML file. Your current app stays unchanged.",
+    "openPast": "Open",
+    "savePast": "Download",
+    "pastAll": "Show all versions",
+    "pastLoading": "Loading…",
+    "pastEmpty": "No earlier versions available.",
+    "pastUnavailable": "Connect to the internet and reopen version history to retry.",
+    "installApple": "In Safari, tap Share → Add to Home Screen → Add.",
+    "installAndroid": "In Chrome, open the ⋮ menu and choose Install or Add to Home screen. Follow the prompts.",
+    "download": "Download offline HTML",
+    "browserUpdates": "Your browser checks for updates when you open this page.",
+    "updates": "To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.",
+    "downloadHelp": "Save the current version as an offline HTML file. This does not update the installed app. Download again for a newer version.",
+    "fixedVersion": "The HTML file never updates itself, even online. Download it again for a newer version.",
+    "author": "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    "moreApps": "More apps by TaiOne ↗",
+    "feedback": "Report issue / suggestion / wish",
+    "checkUpdate": "Check for updates and install",
+    "checking": "Checking…",
+    "latest": "Already up to date.",
+    "updated": "Update saved. It will apply next time you open the app.",
+    "updateFailed": "Update failed. Try again when online."
+  },
+  "zh-TW": {
+    "name": "繁體中文（香港）",
+    "appTitle": "香港自僱利得稅 vs 個人入息課稅",
+    "regionBadge": "香港適用",
+    "language": "語言",
+    "auto": "自動偵測",
+    "help": "說明與稅率常數",
+    "close": "關閉",
+    "heroLabel": "建議報稅方式",
+    "pillSeparate": "勿選個人入息課稅（分開評稅較省）",
+    "pillPa": "建議選用個人入息課稅（PA）",
+    "pillTie": "兩者稅款相同",
+    "savingsPrefix": "可省 ",
+    "savingsSubTpl": "節省 {pct}% · 實際稅率 {winRate}% vs {loseRate}%",
+    "savingsTieSub": "兩種方式總稅款皆為 HK${tax}",
+    "sepTitle": "利得稅兩級制（分開）",
+    "paTitle": "個人入息課稅（PA）",
+    "bestBadge": "較省稅",
+    "sepDetailTpl": "利得稅 HK${prof} + 薪俸稅 HK${sal}（{rate}%）",
+    "paDetailStdTpl": "兩級標準稅率上限 · 實際 {rate}%",
+    "paDetailProgTpl": "免稅額 HK${allow} · 實際 {rate}%",
+    "crossoverLabel": "個人入息課稅交叉點",
+    "crossoverProfitTpl": "年利潤 HK${profit}",
+    "crossoverSepAlways": "現有薪俸下，分開利得稅全程較省",
+    "crossoverPaAlways": "利潤 HK$500 萬內皆以 PA 較省",
+    "shareResult": "分享試算結果",
+    "copySummary": "複製摘要",
+    "reset": "重設",
+    "copied": "已複製試算比較摘要。",
+    "copyFallback": "無法自動複製，請直接選取畫面文字。",
+    "shared": "已開啟分享比較摘要。",
+    "resetDone": "已重設為預設值。",
+    "undo": "復原",
+    "profitLabel": "業務淨利潤（HK$/年）",
+    "mpfDeductedNote": "已扣自僱 MPF：−HK${mpf}",
+    "mpfNoNote": "應評稅利潤：HK${prof}",
+    "salaryLabel": "其他受僱薪金收入（HK$/年）",
+    "extraLabel": "額外免稅額／扣減（HK$）",
+    "extraHint": "如供養父母 $5萬–$10萬、自願醫保、居所貸款利息",
+    "statusLabel": "婚姻狀況",
+    "statusSingle": "單身（$13.2萬）",
+    "statusMarried": "已婚（$26.4萬）",
+    "childrenLabel": "子女數目（每名 $12萬）",
+    "mpfLabel": "強積金強制供款（5%，上限 HK$18,000）",
+    "mpfAuto": "自動扣除 5% 強積金",
+    "mpfNone": "豁免／輸入已扣除後金額",
+    "chartTitle": "不同利潤稅款走勢（2025/26）",
+    "legendSep": "分開利得稅（+薪俸）",
+    "legendPa": "個人入息課稅（PA）",
+    "inspectLabel": "檢視特定年利潤",
+    "bdProfitLabel": "應評稅利潤",
+    "bdSepLabel": "分開課稅",
+    "bdPaLabel": "PA 稅款",
+    "bdDiffLabel": "節省稅款",
+    "bdDiffSep": "利得稅省 HK${amt}",
+    "bdDiffPa": "PA 省 HK${amt}",
+    "bdDiffTie": "HK$0",
+    "disclaimerShort": "僅供本機試算參考（香港稅務局 2025/26 年度規則），非正式法律／稅務／財務意見。",
+    "tierHeading": "利得稅兩級制資格",
+    "tierTwo": "適用兩級制（首 HK$200萬 7.5%／餘額 15%）",
+    "tierFlat": "關聯企業（劃一標準稅率 15%）",
+    "waiverHeading": "一次性稅款寬減",
+    "waiver2526": "2025/26 年度預算案（100%，每宗上限 HK$3,000）",
+    "waiver2425": "2024/25 年度基準（上限 HK$1,500）",
+    "waiverNone": "不計一次性寬減（HK$0）",
+    "regionHeading": "適用地區與官方常數說明",
+    "regionNotice": "專為香港（HK）非屬法團之獨資經營／自僱人士設計，採用香港稅務局 2025/26 課稅年度規則：非屬法團業務利得稅兩級制（首 HK$200 萬 7.5%、其後 15%）、個人入息課稅累進稅階（首四個 HK$5 萬稅階為 2%/6%/10%/14%，其後 17%）與兩級制標準稅率上限（首 HK$500 萬 15%、其後 16%）、基本免稅額 HK$132,000／已婚 HK$264,000／子女每名 HK$120,000、自僱強積金 5%（年入息下限 HK$85,200、扣除上限 HK$18,000），以及 2025/26 年度 100% 稅款寬減（每宗評稅上限 HK$3,000）。僅供本機試算參考，非正式法律／稅務／財務意見。",
+    "summaryTemplate": "香港自僱利得稅 vs 個人入息課稅（2025/26）\n業務利潤：HK${profit} · 薪金：HK${salary}\n分開利得稅（+薪俸稅）：HK${sepTax}\n個人入息課稅（PA）：HK${paTax}\n結論：{verdict}",
+    "pastTitle": "歷史版本",
+    "pastCurrent": "目前版本",
+    "pastHint": "開啟舊版會另開分頁，版本固定、設定分開保存，不影響目前版本。也可下載單檔 HTML。",
+    "openPast": "開啟",
+    "savePast": "下載",
+    "pastAll": "顯示全部版本",
+    "pastLoading": "載入中…",
+    "pastEmpty": "目前沒有可用的舊版。",
+    "pastUnavailable": "無法載入。請確認網路連線後重新展開歷史版本。",
+    "installApple": "在 Safari 點「分享」→「加入主畫面」→「加入」。",
+    "installAndroid": "在 Chrome 點「⋮」，選擇「安裝」或「加到主畫面」，再依畫面提示操作。",
+    "download": "下載離線版 HTML",
+    "browserUpdates": "連網開啟或重新載入時，瀏覽器會自動檢查並套用新版。",
+    "updates": "主畫面版只在你按「檢查更新並安裝」時更新，下次開啟時生效。",
+    "downloadHelp": "另存目前版本為離線 HTML。下載不會更新主畫面版。要用新版，請更新後再下載。",
+    "fixedVersion": "離線 HTML 即使連網也不會自動更新。想用新版時，請重新下載。",
+    "author": "TaiOne，諧音「臺灣」。希望你喜歡這些小工具，也因此多喜歡臺灣一點。",
+    "moreApps": "查看 TaiOne 的其他應用程式 ↗",
+    "feedback": "回報問題／建議／敲碗",
+    "checkUpdate": "檢查更新並安裝",
+    "checking": "檢查中…",
+    "latest": "已是最新版。",
+    "updated": "新版已下載，下次開啟時生效。",
+    "updateFailed": "更新失敗，請確認連線後再試。"
+  }
+};
+
+function matchLanguage(tag) {
+  if (!tag) return;
+  const [base, ...parts] = String(tag).toLowerCase().replaceAll('_', '-').split('-');
+  if (base === 'zh') {
+    if (parts.includes('hant')) return 'zh-TW';
+    if (parts.includes('hans') || parts.includes('cn') || parts.includes('sg')) return;
+    if (parts.some(part => ['tw', 'hk', 'mo'].includes(part))) return 'zh-TW';
+    return;
+  }
+  if (Object.hasOwn(messages, base)) return base;
+}
+
+function detectLanguage(preferences, language) {
+  const primary = preferences?.[0] || language;
+  return matchLanguage(primary) || 'en';
+}
+
+if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, detectLanguage };
+</script>
+<script>
+'use strict';
+
+// Hong Kong 2025/26 Year of Assessment tax constants (IRD / Budget 2026-27)
+const HK_CONSTANTS = Object.freeze({
+  profitsTier1Cap: 2000000,
+  profitsTier1Rate: 0.075,
+  profitsTier2Rate: 0.15,
+  basicAllowance: 132000,
+  marriedAllowance: 264000,
+  childAllowance: 120000,
+  mpfMinAnnual: 85200, // HK$7,100/month x 12
+  mpfMaxAnnual: 18000, // HK$1,500/month x 12 (5% of HK$360,000)
+  mpfRate: 0.05,
+  stdRateTier1Cap: 5000000,
+  stdRateTier1: 0.15,
+  stdRateTier2: 0.16,
+  progressiveBands: Object.freeze([
+    { width: 50000, rate: 0.02 },
+    { width: 50000, rate: 0.06 },
+    { width: 50000, rate: 0.10 },
+    { width: 50000, rate: 0.14 }
+  ]),
+  progressiveTopRate: 0.17
+});
+
+const DEFAULT_CONFIG = Object.freeze({
+  schemaVersion: 1,
+  profit: 480000,
+  salary: 0,
+  status: 'single',       // 'single' | 'married'
+  children: 0,            // 0..6
+  extraAllowance: 0,      // dependent parent, additional allowances / deductions
+  autoMpf: true,          // deduct 5% mandatory MPF (cap $18,000) when >= $85,200
+  profitsTierMode: 'twoTier', // 'twoTier' (7.5%/15%) | 'connected15' (flat 15%)
+  waiverCap: 3000,        // 2025/26: 3000, 2024/25: 1500, none: 0
+  inspectProfit: 480000
+});
+
+function clampNumber(val, min, max, fallback) {
+  const n = Number(val);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(max, Math.max(min, Math.round(n)));
+}
+
+function normalizeConfig(raw = {}) {
+  const profit = clampNumber(raw.profit, 0, 20000000, DEFAULT_CONFIG.profit);
+  const salary = clampNumber(raw.salary, 0, 20000000, DEFAULT_CONFIG.salary);
+  const status = raw.status === 'married' ? 'married' : 'single';
+  const children = clampNumber(raw.children, 0, 6, DEFAULT_CONFIG.children);
+  const extraAllowance = clampNumber(raw.extraAllowance, 0, 2000000, DEFAULT_CONFIG.extraAllowance);
+  const autoMpf = typeof raw.autoMpf === 'boolean' ? raw.autoMpf : DEFAULT_CONFIG.autoMpf;
+  const profitsTierMode = raw.profitsTierMode === 'connected15' ? 'connected15' : 'twoTier';
+  const waiverCap = [0, 1500, 3000].includes(Number(raw.waiverCap))
+    ? Number(raw.waiverCap)
+    : DEFAULT_CONFIG.waiverCap;
+  const chartMax = Math.max(2500000, Math.ceil(Math.max(profit, 2000000) / 500000) * 500000);
+  const inspectProfit = clampNumber(raw.inspectProfit, 0, chartMax, profit);
+
+  return {
+    schemaVersion: 1,
+    profit,
+    salary,
+    status,
+    children,
+    extraAllowance,
+    autoMpf,
+    profitsTierMode,
+    waiverCap,
+    inspectProfit
+  };
+}
+
+function computeMandatoryMpf(income, enabled) {
+  if (!enabled || income < HK_CONSTANTS.mpfMinAnnual) return 0;
+  return Math.min(HK_CONSTANTS.mpfMaxAnnual, Math.round(income * HK_CONSTANTS.mpfRate));
+}
+
+function computeProfitsTaxRaw(assessableProfit, profitsTierMode) {
+  if (assessableProfit <= 0) return 0;
+  if (profitsTierMode === 'connected15') {
+    return assessableProfit * HK_CONSTANTS.profitsTier2Rate;
+  }
+  const tier1 = Math.min(assessableProfit, HK_CONSTANTS.profitsTier1Cap);
+  const tier2 = Math.max(0, assessableProfit - HK_CONSTANTS.profitsTier1Cap);
+  return tier1 * HK_CONSTANTS.profitsTier1Rate + tier2 * HK_CONSTANTS.profitsTier2Rate;
+}
+
+function computeProgressiveTax(netChargeableIncome) {
+  if (netChargeableIncome <= 0) return 0;
+  let rem = netChargeableIncome;
+  let tax = 0;
+  for (const band of HK_CONSTANTS.progressiveBands) {
+    const slice = Math.min(rem, band.width);
+    tax += slice * band.rate;
+    rem -= slice;
+    if (rem <= 0) return tax;
+  }
+  return tax + rem * HK_CONSTANTS.progressiveTopRate;
+}
+
+function computeTwoTierStandardTax(netIncome) {
+  if (netIncome <= 0) return 0;
+  const tier1 = Math.min(netIncome, HK_CONSTANTS.stdRateTier1Cap);
+  const tier2 = Math.max(0, netIncome - HK_CONSTANTS.stdRateTier1Cap);
+  return tier1 * HK_CONSTANTS.stdRateTier1 + tier2 * HK_CONSTANTS.stdRateTier2;
+}
+
+function computeSalariesOrPa(netIncome, totalAllowances, waiverCap) {
+  if (netIncome <= 0) {
+    return {
+      netIncome: 0,
+      netChargeableIncome: 0,
+      progressiveTax: 0,
+      standardTax: 0,
+      rawTax: 0,
+      usedStandardRate: false,
+      waiver: 0,
+      finalTax: 0
+    };
+  }
+  const netChargeableIncome = Math.max(0, netIncome - totalAllowances);
+  const progressiveTax = computeProgressiveTax(netChargeableIncome);
+  const standardTax = computeTwoTierStandardTax(netIncome);
+  const usedStandardRate = standardTax < progressiveTax;
+  const rawTax = Math.min(progressiveTax, standardTax);
+  const waiver = Math.min(waiverCap, rawTax);
+  const finalTax = Math.max(0, rawTax - waiver);
+  return {
+    netIncome,
+    netChargeableIncome,
+    progressiveTax,
+    standardTax,
+    rawTax,
+    usedStandardRate,
+    waiver,
+    finalTax
+  };
+}
+
+function compareAtProfit(profitAmount, rawConfig = {}) {
+  const cfg = normalizeConfig({ ...rawConfig, profit: profitAmount });
+  const sepMpf = computeMandatoryMpf(cfg.profit, cfg.autoMpf);
+  const empMpf = computeMandatoryMpf(cfg.salary, cfg.autoMpf);
+  const assessableProfit = Math.max(0, cfg.profit - sepMpf);
+  const netSalary = Math.max(0, cfg.salary - empMpf);
+
+  const baseAllowance = cfg.status === 'married'
+    ? HK_CONSTANTS.marriedAllowance
+    : HK_CONSTANTS.basicAllowance;
+  const childAllowance = cfg.children * HK_CONSTANTS.childAllowance;
+  const totalAllowances = baseAllowance + childAllowance + cfg.extraAllowance;
+
+  // Path A: Separate taxation (Profits Tax + Salaries Tax, each eligible for waiver cap)
+  const profitsTaxRaw = computeProfitsTaxRaw(assessableProfit, cfg.profitsTierMode);
+  const profitsWaiver = Math.min(cfg.waiverCap, profitsTaxRaw);
+  const profitsTax = Math.max(0, profitsTaxRaw - profitsWaiver);
+  const salariesRes = computeSalariesOrPa(netSalary, totalAllowances, cfg.waiverCap);
+  const separateTotalTax = profitsTax + salariesRes.finalTax;
+
+  // Path B: Personal Assessment (combined net income, single waiver cap)
+  const combinedNetIncome = assessableProfit + netSalary;
+  const paRes = computeSalariesOrPa(combinedNetIncome, totalAllowances, cfg.waiverCap);
+  const paTotalTax = paRes.finalTax;
+
+  const grossTotal = cfg.profit + cfg.salary;
+  const diff = paTotalTax - separateTotalTax; // > 0 means Separate (Profits Tax) is cheaper
+  let winner = 'tie';
+  if (diff >= 1) winner = 'separate';
+  else if (diff <= -1) winner = 'pa';
+
+  const savings = Math.abs(diff);
+  const loserTax = Math.max(separateTotalTax, paTotalTax);
+  const savingsPct = loserTax > 0 ? (savings / loserTax) * 100 : 0;
+
+  return {
+    config: cfg,
+    sepMpf,
+    empMpf,
+    assessableProfit,
+    netSalary,
+    totalAllowances,
+    separate: {
+      profitsTaxRaw,
+      profitsWaiver,
+      profitsTax,
+      salariesTax: salariesRes.finalTax,
+      salariesRes,
+      totalTax: separateTotalTax,
+      effectiveRate: grossTotal > 0 ? (separateTotalTax / grossTotal) * 100 : 0
+    },
+    pa: {
+      ...paRes,
+      totalTax: paTotalTax,
+      effectiveRate: grossTotal > 0 ? (paTotalTax / grossTotal) * 100 : 0
+    },
+    winner,
+    diff,
+    savings,
+    savingsPct
+  };
+}
+
+function findCrossoverProfit(rawConfig = {}) {
+  const cfg = normalizeConfig(rawConfig);
+  const maxScan = 5000000;
+  const step = 10000;
+
+  const diffAt = p => {
+    const r = compareAtProfit(p, cfg);
+    return r.pa.totalTax - r.separate.totalTax; // > 0 means Separate wins
+  };
+
+  // Scan for where PA stops beating Separate (diff goes from < 0 to >= 0)
+  let sawPaAdvantage = false;
+  for (let p = 0; p <= maxScan; p += step) {
+    const d = diffAt(p);
+    if (d < -1) {
+      sawPaAdvantage = true;
+    } else if (sawPaAdvantage && d >= 0) {
+      // Refine within [p - step, p] to nearest HK$100
+      let lo = Math.max(0, p - step);
+      let hi = p;
+      while (hi - lo > 100) {
+        const mid = Math.round((lo + hi) / 2);
+        if (diffAt(mid) < 0) lo = mid;
+        else hi = mid;
+      }
+      return { type: 'crossover', profit: hi };
+    }
+  }
+
+  if (sawPaAdvantage) return { type: 'paAlways', profit: null };
+  return { type: 'separateAlways', profit: null };
+}
+
+function computeComparison(rawConfig = {}) {
+  const cfg = normalizeConfig(rawConfig);
+  const current = compareAtProfit(cfg.profit, cfg);
+  const crossover = findCrossoverProfit(cfg);
+
+  const chartMax = Math.max(2500000, Math.ceil(Math.max(cfg.profit, 2000000) / 500000) * 500000);
+  const points = [];
+  const count = 100;
+  let maxTax = 100000;
+  for (let i = 0; i <= count; i++) {
+    const p = Math.round((chartMax * i) / count);
+    const r = compareAtProfit(p, cfg);
+    maxTax = Math.max(maxTax, r.separate.totalTax, r.pa.totalTax);
+    points.push({
+      profit: p,
+      sepTax: r.separate.totalTax,
+      paTax: r.pa.totalTax
+    });
+  }
+
+  return {
+    ...current,
+    crossover,
+    curve: {
+      chartMin: 0,
+      chartMax,
+      maxTax: Math.ceil(maxTax / 50000) * 50000,
+      points
+    }
+  };
+}
+
+if (typeof module !== 'undefined') {
+  module.exports = {
+    HK_CONSTANTS,
+    DEFAULT_CONFIG,
+    normalizeConfig,
+    computeMandatoryMpf,
+    computeProfitsTaxRaw,
+    computeProgressiveTax,
+    computeTwoTierStandardTax,
+    compareAtProfit,
+    findCrossoverProfit,
+    computeComparison
+  };
+}
+</script>
+<script>
+'use strict';
+
+const el = id => document.getElementById(id);
+const storageKey = 'hk-freelance-tax.language';
+const stateKey = 'hk-freelance-tax.state.v1';
+const language = el('language');
+const dialog = document.querySelector('dialog');
+const toast = el('toast');
+const toastText = el('toastText');
+const undoBtn = el('undoBtn');
+
+let state = loadState();
+let lastUndoSnapshot = null;
+let toastTimer = 0;
+
+function showToast(message, options = {}) {
+  if (!toast || !toastText) return;
+  const durationMs = options.durationMs ?? 1800;
+  clearTimeout(toastTimer);
+  toastText.textContent = String(message ?? '');
+  if (options.canUndo && undoBtn) {
+    undoBtn.hidden = false;
+    toast.classList.add('has-action');
+  } else if (undoBtn) {
+    undoBtn.hidden = true;
+    toast.classList.remove('has-action');
+  }
+  if (typeof toast.showPopover === 'function') {
+    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+    try { toast.showPopover(); } catch {}
+  }
+  toast.classList.add('show');
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('show', 'has-action');
+    if (undoBtn) undoBtn.hidden = true;
+    if (typeof toast.hidePopover === 'function') {
+      try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+    }
+  }, durationMs);
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem('archive:hk-freelance-tax:v002:' + stateKey);
+    if (!raw) return normalizeConfig(DEFAULT_CONFIG);
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return normalizeConfig(DEFAULT_CONFIG);
+    return normalizeConfig(parsed);
+  } catch {
+    return normalizeConfig(DEFAULT_CONFIG);
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem('archive:hk-freelance-tax:v002:' + stateKey, JSON.stringify({ ...state, schemaVersion: 1 }));
+  } catch {
+    // Ignore private mode / quota errors cleanly.
+  }
+}
+
+let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+try { choice ||= matchLanguage(localStorage.getItem('archive:hk-freelance-tax:v002:' + storageKey)); } catch {}
+el('version').textContent = RELEASE;
+language.add(new Option('', 'auto'));
+for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name, code));
+
+function currentLang() {
+  return choice || detectLanguage(navigator.languages, navigator.language);
+}
+
+function fmtHKD(amount) {
+  return 'HK$' + Math.round(amount).toLocaleString('en-US');
+}
+
+function fmtNum(amount) {
+  return Math.round(amount).toLocaleString('en-US');
+}
+
+function fmtAxis(val) {
+  if (val === 0) return '0';
+  if (val >= 1000000) {
+    const m = val / 1000000;
+    return Number.isInteger(m) ? m + 'M' : m.toFixed(1) + 'M';
+  }
+  return Math.round(val / 1000) + 'k';
+}
+
+function translate() {
+  const code = currentLang();
+  const t = messages[code];
+  document.documentElement.lang = code;
+  document.documentElement.dir = 'ltr';
+  document.title = t.appTitle;
+  el('appTitle').textContent = t.appTitle;
+  language.options[0].textContent = t.auto;
+  language.value = choice || 'auto';
+  for (const id of ['language', 'help', 'close']) {
+    const node = el(id);
+    if (node) node.setAttribute('aria-label', t[id]);
+  }
+  for (const node of document.querySelectorAll('[data-text]')) {
+    const key = node.dataset.text;
+    if (Object.hasOwn(t, key)) node.textContent = t[key];
+  }
+  const fb = el('feedback');
+  if (fb) {
+    const ver = typeof RELEASE === 'string' ? RELEASE : '';
+    const params = new URLSearchParams({ app: 'hk-freelance-tax', v: ver, lang: code });
+    fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+  }
+  render();
+}
+
+language.onchange = () => {
+  choice = matchLanguage(language.value);
+  try {
+    if (choice) localStorage.setItem('archive:hk-freelance-tax:v002:' + storageKey, choice);
+    else localStorage.removeItem('archive:hk-freelance-tax:v002:' + storageKey);
+  } catch {}
+  if (location.protocol !== 'file:') {
+    const url = new URL(location.href);
+    url.searchParams.delete('lang');
+    history.replaceState(null, '', url);
+  }
+  translate();
+};
+
+window.addEventListener('languagechange', () => { if (!choice) translate(); });
+el('help').onclick = () => dialog.showModal();
+
+function svgEl(tag, attrs = {}, text = '') {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+  if (text) node.textContent = text;
+  return node;
+}
+
+function renderChart(result) {
+  const svg = el('taxSvg');
+  if (!svg) return;
+  const W = 640;
+  const H = 246;
+  const pad = { top: 28, right: 20, bottom: 28, left: 58 };
+  const plotW = W - pad.left - pad.right;
+  const plotH = H - pad.top - pad.bottom;
+
+  const { curve, crossover } = result;
+  const minP = curve.chartMin;
+  const maxP = curve.chartMax;
+  const maxT = Math.max(50000, curve.maxTax);
+
+  const xOf = p => pad.left + ((Math.min(maxP, Math.max(minP, p)) - minP) / (maxP - minP)) * plotW;
+  const yOf = t => pad.top + (1 - Math.min(maxT, Math.max(0, t)) / maxT) * plotH;
+
+  const nodes = [];
+
+  // Horizontal gridlines (4 steps)
+  for (let i = 0; i <= 4; i++) {
+    const val = (maxT * i) / 4;
+    const y = yOf(val);
+    nodes.push(svgEl('line', {
+      x1: pad.left, y1: y, x2: W - pad.right, y2: y,
+      stroke: '#e2e0d5', 'stroke-width': 1
+    }));
+    nodes.push(svgEl('text', {
+      x: pad.left - 8, y: y + 4,
+      'text-anchor': 'end', fill: '#5b665e', 'font-size': 11
+    }, '$' + fmtAxis(val)));
+  }
+
+  // X-axis grid & labels (5 steps)
+  for (let i = 0; i <= 5; i++) {
+    const val = (maxP * i) / 5;
+    const x = xOf(val);
+    nodes.push(svgEl('line', {
+      x1: x, y1: pad.top, x2: x, y2: H - pad.bottom,
+      stroke: '#eceae0', 'stroke-width': 1
+    }));
+    nodes.push(svgEl('text', {
+      x, y: H - 8, 'text-anchor': 'middle', fill: '#5b665e', 'font-size': 11
+    }, '$' + fmtAxis(val)));
+  }
+
+  // Crossover vertical marker if within chart bounds
+  if (crossover.type === 'crossover' && crossover.profit >= minP && crossover.profit <= maxP) {
+    const cx = xOf(crossover.profit);
+    nodes.push(svgEl('line', {
+      x1: cx, y1: pad.top, x2: cx, y2: H - pad.bottom,
+      stroke: '#9a5b13', 'stroke-width': 1.5, 'stroke-dasharray': '4 3'
+    }));
+    const anchor = cx > W - 110 ? 'end' : cx < pad.left + 80 ? 'start' : 'middle';
+    nodes.push(svgEl('text', {
+      x: cx, y: 16, 'text-anchor': anchor,
+      fill: '#9a5b13', 'font-size': 11, 'font-weight': 700
+    }, '$' + fmtAxis(crossover.profit)));
+  }
+
+  // Separate (Profits Tax + Salaries) solid polyline
+  const sepPts = curve.points.map(p => `${xOf(p.profit).toFixed(1)},${yOf(p.sepTax).toFixed(1)}`).join(' ');
+  nodes.push(svgEl('polyline', {
+    fill: 'none', stroke: '#2f5746', 'stroke-width': 2.6,
+    'stroke-linejoin': 'round', points: sepPts
+  }));
+
+  // Personal Assessment dashed polyline
+  const paPts = curve.points.map(p => `${xOf(p.profit).toFixed(1)},${yOf(p.paTax).toFixed(1)}`).join(' ');
+  nodes.push(svgEl('polyline', {
+    fill: 'none', stroke: '#2a5d7c', 'stroke-width': 2.4,
+    'stroke-dasharray': '6 4', 'stroke-linejoin': 'round', points: paPts
+  }));
+
+  // Inspected point vertical cursor + dots
+  const inspEval = compareAtProfit(state.inspectProfit, state);
+  const ix = xOf(inspEval.config.profit);
+  nodes.push(svgEl('line', {
+    x1: ix, y1: pad.top, x2: ix, y2: H - pad.bottom,
+    stroke: '#252f28', 'stroke-width': 1, 'stroke-opacity': 0.35
+  }));
+  nodes.push(svgEl('circle', {
+    cx: ix, cy: yOf(inspEval.separate.totalTax), r: 5,
+    fill: '#fffef9', stroke: '#2f5746', 'stroke-width': 2.5
+  }));
+  nodes.push(svgEl('circle', {
+    cx: ix, cy: yOf(inspEval.pa.totalTax), r: 5,
+    fill: '#fffef9', stroke: '#2a5d7c', 'stroke-width': 2.5
+  }));
+
+  // Current active profit marker
+  if (state.profit >= minP && state.profit <= maxP) {
+    const px = xOf(state.profit);
+    const winTax = result.winner === 'pa' ? result.pa.totalTax : result.separate.totalTax;
+    nodes.push(svgEl('circle', {
+      cx: px, cy: yOf(winTax), r: 5.5,
+      fill: result.winner === 'pa' ? '#2a5d7c' : '#2f5746',
+      stroke: '#fffef9', 'stroke-width': 2
+    }));
+  }
+
+  svg.replaceChildren(...nodes);
+}
+
+function formatVerdictText(result, t) {
+  if (result.winner === 'tie') return t.pillTie;
+  const label = result.winner === 'separate' ? t.pillSeparate : t.pillPa;
+  return `${label} (${t.savingsPrefix}${fmtHKD(result.savings)})`;
+}
+
+function render() {
+  const code = currentLang();
+  const t = messages[code];
+  const result = computeComparison(state);
+  state = result.config;
+
+  // Hero recommendation
+  const pill = el('recPill');
+  pill.dataset.winner = result.winner;
+  pill.textContent = result.winner === 'separate'
+    ? t.pillSeparate
+    : result.winner === 'pa'
+      ? t.pillPa
+      : t.pillTie;
+
+  if (result.winner === 'tie') {
+    el('savingsValue').textContent = fmtHKD(0);
+    el('savingsSub').textContent = t.savingsTieSub.replace('{tax}', fmtNum(result.separate.totalTax));
+  } else {
+    el('savingsValue').textContent = t.savingsPrefix + fmtHKD(result.savings);
+    const winRate = result.winner === 'separate' ? result.separate.effectiveRate : result.pa.effectiveRate;
+    const loseRate = result.winner === 'separate' ? result.pa.effectiveRate : result.separate.effectiveRate;
+    el('savingsSub').textContent = t.savingsSubTpl
+      .replace('{pct}', result.savingsPct.toFixed(1))
+      .replace('{winRate}', winRate.toFixed(1))
+      .replace('{loseRate}', loseRate.toFixed(1));
+  }
+
+  // Side-by-side comparison cards
+  el('cardSeparate').dataset.winner = String(result.winner === 'separate');
+  el('cardPa').dataset.winner = String(result.winner === 'pa');
+  el('sepTax').textContent = fmtHKD(result.separate.totalTax);
+  el('sepDetail').textContent = t.sepDetailTpl
+    .replace('{prof}', fmtNum(result.separate.profitsTax))
+    .replace('{sal}', fmtNum(result.separate.salariesTax))
+    .replace('{rate}', result.separate.effectiveRate.toFixed(1));
+
+  el('paTax').textContent = fmtHKD(result.pa.totalTax);
+  el('paDetail').textContent = result.pa.usedStandardRate
+    ? t.paDetailStdTpl.replace('{rate}', result.pa.effectiveRate.toFixed(1))
+    : t.paDetailProgTpl
+        .replace('{allow}', fmtNum(result.totalAllowances))
+        .replace('{rate}', result.pa.effectiveRate.toFixed(1));
+
+  // Crossover line
+  const cxEl = el('crossoverValue');
+  if (result.crossover.type === 'crossover') {
+    cxEl.textContent = t.crossoverProfitTpl.replace('{profit}', fmtNum(result.crossover.profit));
+  } else if (result.crossover.type === 'paAlways') {
+    cxEl.textContent = t.crossoverPaAlways;
+  } else {
+    cxEl.textContent = t.crossoverSepAlways;
+  }
+
+  // Input sync
+  const profitInput = el('profit');
+  if (document.activeElement !== profitInput) profitInput.value = String(state.profit);
+  const profitRange = el('profitRange');
+  profitRange.max = String(result.curve.chartMax);
+  profitRange.value = String(state.profit);
+  el('profitMpfNote').textContent = result.sepMpf > 0
+    ? t.mpfDeductedNote.replace('{mpf}', fmtNum(result.sepMpf))
+    : t.mpfNoNote.replace('{prof}', fmtNum(result.assessableProfit));
+
+  const salInput = el('salary');
+  if (document.activeElement !== salInput) salInput.value = String(state.salary);
+  const extraInput = el('extraAllowance');
+  if (document.activeElement !== extraInput) extraInput.value = String(state.extraAllowance);
+
+  // Active button states
+  for (const btn of document.querySelectorAll('[data-salary]')) {
+    btn.setAttribute('aria-pressed', String(Number(btn.dataset.salary) === state.salary));
+  }
+  for (const btn of document.querySelectorAll('[data-status]')) {
+    btn.setAttribute('aria-pressed', String(btn.dataset.status === state.status));
+  }
+  for (const btn of document.querySelectorAll('[data-children]')) {
+    btn.setAttribute('aria-pressed', String(Number(btn.dataset.children) === state.children));
+  }
+  for (const btn of document.querySelectorAll('[data-mpf]')) {
+    btn.setAttribute('aria-pressed', String((btn.dataset.mpf === 'auto') === state.autoMpf));
+  }
+  for (const btn of document.querySelectorAll('[data-tier]')) {
+    btn.setAttribute('aria-pressed', String(btn.dataset.tier === state.profitsTierMode));
+  }
+  for (const btn of document.querySelectorAll('[data-waiver]')) {
+    btn.setAttribute('aria-pressed', String(Number(btn.dataset.waiver) === state.waiverCap));
+  }
+
+  // Inspector & breakdown
+  const inspSlider = el('inspectProfit');
+  inspSlider.max = String(result.curve.chartMax);
+  inspSlider.value = String(state.inspectProfit);
+  el('inspectVal').textContent = fmtHKD(state.inspectProfit);
+
+  const insp = compareAtProfit(state.inspectProfit, state);
+  el('bdProfit').textContent = fmtHKD(insp.assessableProfit);
+  el('bdSep').textContent = fmtHKD(insp.separate.totalTax);
+  el('bdPa').textContent = fmtHKD(insp.pa.totalTax);
+  el('bdDiff').textContent = insp.winner === 'separate'
+    ? t.bdDiffSep.replace('{amt}', fmtNum(insp.savings))
+    : insp.winner === 'pa'
+      ? t.bdDiffPa.replace('{amt}', fmtNum(insp.savings))
+      : t.bdDiffTie;
+
+  renderChart(result);
+}
+
+function updateState(patch) {
+  state = normalizeConfig({ ...state, ...patch });
+  saveState();
+  render();
+}
+
+// Event wiring
+el('profitDown').onclick = () => updateState({ profit: Math.max(0, state.profit - 20000), inspectProfit: Math.max(0, state.profit - 20000) });
+el('profitUp').onclick = () => updateState({ profit: state.profit + 20000, inspectProfit: state.profit + 20000 });
+el('profit').oninput = () => {
+  const v = Number(el('profit').value);
+  if (Number.isFinite(v) && v >= 0) updateState({ profit: v, inspectProfit: v });
+};
+el('profit').onblur = () => { el('profit').value = String(state.profit); };
+el('profitRange').oninput = () => {
+  const v = Number(el('profitRange').value);
+  updateState({ profit: v, inspectProfit: v });
+};
+
+el('salaryDown').onclick = () => updateState({ salary: Math.max(0, state.salary - 20000) });
+el('salaryUp').onclick = () => updateState({ salary: state.salary + 20000 });
+el('salary').oninput = () => {
+  const v = Number(el('salary').value);
+  if (Number.isFinite(v) && v >= 0) updateState({ salary: v });
+};
+el('salary').onblur = () => { el('salary').value = String(state.salary); };
+
+for (const btn of document.querySelectorAll('[data-salary]')) {
+  btn.onclick = () => updateState({ salary: Number(btn.dataset.salary) });
+}
+
+el('extraDown').onclick = () => updateState({ extraAllowance: Math.max(0, state.extraAllowance - 10000) });
+el('extraUp').onclick = () => updateState({ extraAllowance: state.extraAllowance + 10000 });
+el('extraAllowance').oninput = () => {
+  const v = Number(el('extraAllowance').value);
+  if (Number.isFinite(v) && v >= 0) updateState({ extraAllowance: v });
+};
+el('extraAllowance').onblur = () => { el('extraAllowance').value = String(state.extraAllowance); };
+
+for (const btn of document.querySelectorAll('[data-status]')) {
+  btn.onclick = () => updateState({ status: btn.dataset.status });
+}
+for (const btn of document.querySelectorAll('[data-children]')) {
+  btn.onclick = () => updateState({ children: Number(btn.dataset.children) });
+}
+for (const btn of document.querySelectorAll('[data-mpf]')) {
+  btn.onclick = () => updateState({ autoMpf: btn.dataset.mpf === 'auto' });
+}
+for (const btn of document.querySelectorAll('[data-tier]')) {
+  btn.onclick = () => updateState({ profitsTierMode: btn.dataset.tier });
+}
+for (const btn of document.querySelectorAll('[data-waiver]')) {
+  btn.onclick = () => updateState({ waiverCap: Number(btn.dataset.waiver) });
+}
+
+el('inspectProfit').oninput = () => {
+  updateState({ inspectProfit: Number(el('inspectProfit').value) });
+};
+
+el('taxSvg').addEventListener('pointerdown', e => {
+  const svg = el('taxSvg');
+  if (!svg) return;
+  const rect = svg.getBoundingClientRect();
+  if (!rect.width) return;
+  const svgX = ((e.clientX - rect.left) / rect.width) * 640;
+  const ratio = Math.max(0, Math.min(1, (svgX - 58) / (640 - 58 - 20)));
+  const maxP = Number(el('inspectProfit').max) || 2500000;
+  const snapped = Math.round((ratio * maxP) / 10000) * 10000;
+  updateState({ inspectProfit: snapped });
+});
+
+function buildSummaryText() {
+  const code = currentLang();
+  const t = messages[code];
+  const res = computeComparison(state);
+  return t.summaryTemplate
+    .replace('{profit}', fmtNum(res.config.profit))
+    .replace('{salary}', fmtNum(res.config.salary))
+    .replace('{sepTax}', fmtNum(res.separate.totalTax))
+    .replace('{paTax}', fmtNum(res.pa.totalTax))
+    .replace('{verdict}', formatVerdictText(res, t));
+}
+
+async function copyTextSafe(text, t) {
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      await navigator.clipboard.writeText(text);
+      showToast(t.copied);
+    } else {
+      showToast(t.copyFallback);
+    }
+  } catch {
+    showToast(t.copyFallback);
+  }
+}
+
+el('copySummary').onclick = () => copyTextSafe(buildSummaryText(), messages[currentLang()]);
+
+el('shareResult').onclick = async () => {
+  const t = messages[currentLang()];
+  const text = buildSummaryText();
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: t.appTitle, text });
+      showToast(t.shared);
+      return;
+    } catch (err) {
+      if (err?.name === 'AbortError') return;
+    }
+  }
+  await copyTextSafe(text, t);
+};
+
+el('resetBtn').onclick = () => {
+  lastUndoSnapshot = { ...state };
+  state = normalizeConfig(DEFAULT_CONFIG);
+  saveState();
+  render();
+  showToast(messages[currentLang()].resetDone, { durationMs: 4200, canUndo: true });
+};
+
+undoBtn.onclick = () => {
+  if (!lastUndoSnapshot) return;
+  state = normalizeConfig(lastUndoSnapshot);
+  lastUndoSnapshot = null;
+  saveState();
+  render();
+  clearTimeout(toastTimer);
+  toast.classList.remove('show', 'has-action');
+  undoBtn.hidden = true;
+  if (typeof toast.hidePopover === 'function') {
+    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+  }
+};
+
+document.addEventListener('keydown', event => {
+  if (event.key === '?' && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    const tag = document.activeElement?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (!dialog.open) {
+      event.preventDefault();
+      dialog.showModal();
+    }
+  }
+});
+
+window.addEventListener('error', () => {
+  showToast('Unexpected error. Use Reset if display looks wrong.', { durationMs: 3000 });
+});
+window.addEventListener('unhandledrejection', () => {
+  showToast('Unexpected error. Use Reset if display looks wrong.', { durationMs: 3000 });
+});
+
+translate();
+</script>
+<script>
+(function enableDownload() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  const link = document.createElement('a');
+  link.href = location.pathname;
+  link.download = 'hk-freelance-tax-' + RELEASE + '.html';
+  link.dataset.text = 'download';
+  link.textContent = messages[document.documentElement.lang].download;
+  document.querySelector('dialog footer')?.prepend(link);
+  document.addEventListener('keydown',event=>{
+    if (event.defaultPrevented || !event.cancelable || event.altKey || event.shiftKey ||
+        event.ctrlKey===event.metaKey || event.key.toLowerCase()!=='s') return;
+    event.preventDefault();
+    if (!event.repeat) link.click();
+  });
+})();
+</script>
+</body>
+</html>
